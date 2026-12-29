@@ -295,6 +295,9 @@
       padding-bottom: 1px;
     }
     .nav-tabs::-webkit-scrollbar { display: none; }
+    @media (min-width: 760px) {
+      .nav-tabs { justify-content: center; }
+    }
     .nav-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .nav-tabs button {
       font-size: 11.5px;
@@ -357,7 +360,7 @@
     }
     .search-input::placeholder { color: #7C6E79; }
     .search-input:focus { border-color: var(--fucsia); box-shadow: 0 0 0 3px rgba(196, 46, 109, 0.14); }
-    .quick-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .quick-chips { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px; text-align: center; }
     .quick-chip {
       font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
       border: 1px solid var(--border-strong); background: #FFFFFF; color: var(--ink-mid); cursor: pointer;
@@ -650,7 +653,7 @@
     h3 { font-size: 17px; line-height: 1.25; margin: 0; }
     .cover-quote { font-style: italic; font-size: 16px; color: var(--ink-mid); margin: 0 0 10px; }
     .cover-copy { font-size: 14px; color: var(--ink-mid); margin: 0 0 12px; }
-    .pills-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pills-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 
     /* Cabecera sección por categoría */
     .sec-head {
@@ -684,35 +687,44 @@
     }
     .tier-btn[data-selected="true"] .tier-price-highlight { background: #FFFFFF; }
 
-    /* Barra de filtros agrupados (#5) */
+    /* Barra de filtros agrupados y centrados */
     .size-bar { padding: 16px 18px; display: flex; flex-direction: column; gap: 11px; margin-bottom: 14px; }
-    .size-bar-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .size-bar-top { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
     .filter-cluster {
       background: var(--fucsia-soft);
       border: 1px solid var(--fucsia-border);
       border-radius: 14px;
-      padding: 11px 13px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 9px;
     }
-    .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .filter-label { font-size: 12px; font-weight: 700; color: var(--fucsia-dark); min-width: 68px; }
+    .filter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+    .filter-label { font-size: 12px; font-weight: 700; color: var(--fucsia-dark); }
     .active-filter-strip {
       background: #FFFFFF; border: 1px solid var(--fucsia-border); border-radius: 10px;
-      padding: 7px 11px; font-size: 12.5px; color: var(--fucsia-dark);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 12px; font-size: 12.5px; color: var(--fucsia-dark);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; gap: 8px;
+      width: 100%;
     }
 
-    /* Banner El Gato Azul */
+    /* Banner El Gato Azul con filtro centrado abajo */
     .gato-hero {
       position: relative; overflow: hidden;
       background: linear-gradient(135deg, #FFFFFF 0%, var(--azul-soft) 100%);
       border: 1.5px solid var(--azul-border); border-radius: 22px;
       padding: 20px 22px; margin-bottom: 16px;
-      display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center;
+      display: flex; flex-direction: column; gap: 14px;
     }
-    @media (min-width: 680px) { .gato-hero { grid-template-columns: 118px 1fr auto; } }
+    .gato-hero-top {
+      display: grid; grid-template-columns: 1fr; gap: 14px; align-items: center;
+    }
+    @media (min-width: 680px) { .gato-hero-top { grid-template-columns: 114px 1fr; } }
+    .gato-filter-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px;
+      padding-top: 10px; border-top: 1px solid var(--azul-border);
+    }
     .gato-avatar {
       width: 110px; height: 110px; margin: 0 auto; border-radius: 50%;
       background: #FFFFFF; border: 2px solid var(--azul-border);
@@ -720,12 +732,16 @@
     }
     .gato-paws-bg { position: absolute; right: 16px; bottom: 8px; opacity: 0.14; pointer-events: none; }
 
-    /* Banner Helados (Menta Fresca) */
+    /* Banner Helados (Menta Fresca) con filtro centrado */
     .helados-hero {
       background: linear-gradient(135deg, #FFFFFF 0%, var(--menta-soft) 100%);
       border: 1.5px solid var(--menta-border); border-radius: 20px;
       padding: 16px 18px; margin-bottom: 14px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
+    }
+    .helados-filter-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px;
+      padding-top: 8px; border-top: 1px solid var(--menta-border); width: 100%;
     }
 
     /* Grupos y filas por categoría */
@@ -1157,7 +1173,7 @@
               <circle cx="22" cy="7.5" r="3.1" fill="#C42E6D"/>
             </svg>
           </div>
-          <p class="serif cover-quote" style="text-align:center;">“Desde 2006 creando dulzura — hecho en casa a mano, con dedicación e ingredientes de verdad.”</p>
+          <p class="serif cover-quote" style="text-align:center;">“Desde 2006 creando dulzura — repostería hecha desde cero, sin premezclas y con ingredientes nobles seleccionados.”</p>
           <p class="cover-copy">
             Tortas artesanales en <strong>12, 15 y 20 personas</strong>, postres en pote, helados artesanales, coctelería salada y dulce, y nuestra línea especial de galletas y antojos firmada por <strong>El Gato Azul</strong>. Elaborado con crema fresca, <strong>manjar de primera calidad</strong> y cero premezclas.
           </p>
@@ -1318,20 +1334,20 @@
     <!-- ==================== PÁGINA 3 PDF: EL GATO AZUL (AZUL SERENO) ==================== -->
     <section data-section="gatoazul" class="print-break">
       <div class="gato-hero">
-        <div id="hero-cat-slot" class="gato-avatar"></div>
-        <div>
-          <p class="eyebrow eyebrow-azul" style="margin-bottom:4px;">Marca Complementaria · By Dulcería Caroliz</p>
-          <h2 class="serif" style="color:var(--azul-dark);">El Gato Azul</h2>
-          <p class="cover-copy" style="margin:6px 0 0; font-size:13.5px;">
-            Inspirado en el cariñoso nombre que recordaba la abuela de Carolina, <strong>El Gato Azul</strong> hornea nuestra línea de antojos irresistibles: <strong>New York Cookies</strong> de centro suave, <strong>Alfajores artesanales</strong> y <strong>Barquillos rellenos</strong> con manjar de primera calidad.
-          </p>
-        </div>
-        <div class="no-print" style="display:flex; flex-direction:column; gap:6px; align-items:flex-start;">
-          <span class="muted" style="font-weight:700; color:var(--azul-dark);">Formato caja:</span>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="gato-btn tab-gato" data-gsize="chica" data-active="true" onclick="setGatoSize('chica')">Caja Chica (x4 / x6)</button>
-            <button type="button" class="gato-btn tab-gato" data-gsize="grande" data-active="false" onclick="setGatoSize('grande')">Caja Grande (x6 / x12)</button>
+        <div class="gato-hero-top">
+          <div id="hero-cat-slot" class="gato-avatar"></div>
+          <div>
+            <p class="eyebrow eyebrow-azul" style="margin-bottom:4px;">Marca Complementaria · By Dulcería Caroliz</p>
+            <h2 class="serif" style="color:var(--azul-dark);">El Gato Azul</h2>
+            <p class="cover-copy" style="margin:6px 0 0; font-size:13.5px;">
+              Inspirado en el cariñoso nombre que recordaba la abuela de Carolina, <strong>El Gato Azul</strong> hornea nuestra línea de antojos irresistibles: <strong>New York Cookies</strong> de centro suave, <strong>Alfajores artesanales</strong> y <strong>Barquillos rellenos</strong> con manjar de primera calidad.
+            </p>
           </div>
+        </div>
+        <div class="gato-filter-bar no-print">
+          <span class="muted" style="font-weight:700; color:var(--azul-dark);">Formato caja:</span>
+          <button type="button" class="gato-btn tab-gato" data-gsize="chica" data-active="true" onclick="setGatoSize('chica')">Caja Chica (x4 / x6)</button>
+          <button type="button" class="gato-btn tab-gato" data-gsize="grande" data-active="false" onclick="setGatoSize('grande')">Caja Grande (x6 / x12)</button>
         </div>
         <div class="gato-paws-bg" aria-hidden="true">
           <svg width="34" height="34" style="color:var(--azul); transform:rotate(-20deg);"><use href="#paw-icon" /></svg>
@@ -1364,7 +1380,7 @@
           <h2 class="serif" style="color:var(--menta-dark);">Helados Artesanales</h2>
           <p class="muted" style="margin-top:3px;">Cremosos y sin colorantes artificiales · Entrega en envase térmico (solo retiro).</p>
         </div>
-        <div class="no-print" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+        <div class="helados-filter-bar no-print">
           <span class="muted" style="font-weight:700; color:var(--menta-dark);">Formato:</span>
           <button type="button" class="ice-btn tab-helados" data-ice="300ml" data-active="true" onclick="setIceSize('300ml')">Vaso 300 ml ($4.000)</button>
           <button type="button" class="ice-btn tab-helados" data-ice="500ml" data-active="false" onclick="setIceSize('500ml')">Pote 500 ml ($6.500)</button>
