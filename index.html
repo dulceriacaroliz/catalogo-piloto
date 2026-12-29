@@ -1230,7 +1230,7 @@
               <div class="muted" style="font-size:11.5px;">Total referencial</div>
               <div id="cart-total" class="serif" style="font-size:21px; font-weight:700; color:var(--fucsia-dark);">$0</div>
             </div>
-            <button type="button" id="wa-send-btn" onclick="submitWhatsAppOrder()" class="btn-fucsia btn-rect">Enviar por WhatsApp</button>
+            <button type="button" id="wa-send-btn" onclick="submitWhatsAppOrder()" class="btn-fucsia btn-rect">CONFIRMAR PEDIDO</button>
           </div>
         </div>
       </div>
@@ -1273,18 +1273,18 @@
     </div>
   </div>
 
-  <!-- Modal Animado de Despedida de El Gato Azul al Enviar Pedido -->
+  <!-- Modal Animado de Despedida de El Gato Azul al Confirmar Pedido -->
   <div id="sent-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="sent-modal-title">
     <div class="modal-card" style="text-align:center; border-color:var(--azul); background:linear-gradient(180deg, #FFFFFF 0%, #EFF6FC 100%);">
       <div id="sent-cat-stage" style="display:flex; justify-content:center; margin-bottom:8px;"></div>
       <p class="eyebrow eyebrow-azul" style="margin-bottom:4px;">¡Hasta pronto!</p>
-      <h3 id="sent-modal-title" class="serif" style="font-size:20px; color:var(--azul-dark); margin-bottom:8px;">¡Gracias! Tu pedido va camino a WhatsApp</h3>
+      <h3 id="sent-modal-title" class="serif" style="font-size:20px; color:var(--azul-dark); margin-bottom:8px;">¡Gracias! Tu pedido está listo para enviar</h3>
       <p id="sent-modal-detail" style="margin:0; font-size:13px; color:var(--ink-mid); line-height:1.45;"></p>
       <p style="margin:10px 0 0; font-size:12px; color:var(--ink-muted);">
-        Recuerda presionar <strong>Enviar</strong> dentro de WhatsApp para que confirmemos tu cupo y te enviemos la dirección exacta de retiro en Lomas de San Sebastián.
+        Presiona <strong>Abrir en WhatsApp</strong> abajo para enviarnos tu reserva, confirmar tu cupo y recibir la dirección exacta de retiro en Lomas de San Sebastián.
       </p>
       <div class="modal-actions" style="justify-content:center; margin-top:16px;">
-        <a id="reopen-wa-link" href="https://wa.me/56991063023" target="_blank" rel="noopener" class="btn-link btn-fucsia">Abrir WhatsApp de nuevo</a>
+        <a id="reopen-wa-link" href="https://wa.me/56991063023" target="_blank" rel="noopener" class="btn-link btn-fucsia btn-rect">Abrir en WhatsApp</a>
         <button type="button" class="btn-outline-azul" onclick="closeSentModal()">Seguir en el catálogo</button>
       </div>
     </div>
@@ -2160,13 +2160,12 @@
       const waUrl = buildWhatsAppUrl();
       document.getElementById('reopen-wa-link').href = waUrl;
       const firstName = nameParts[0];
-      document.getElementById('sent-modal-title').textContent = `¡Gracias, ${firstName}! Tu pedido va camino a WhatsApp`;
+      document.getElementById('sent-modal-title').textContent = `¡Gracias, ${firstName}! Tu pedido está listo`;
       document.getElementById('sent-modal-detail').innerHTML =
         `Reserva consultada para <strong>${formatSpanishDate(dateVal)}</strong> (${slotVal}${customTimeVal ? ` · nota horario: “${customTimeVal}”` : ''}).`;
 
-      // Mostrar despedida animada de El Gato Azul y abrir WhatsApp
+      // Abrir primero la tarjeta de despedida de El Gato Azul; el usuario abre WhatsApp desde el botón de la tarjeta
       document.getElementById('sent-modal').classList.remove('hidden');
-      window.open(waUrl, '_blank', 'noopener');
     }
 
     function closeSentModal() {
