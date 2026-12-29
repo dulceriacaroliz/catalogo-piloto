@@ -53,6 +53,12 @@
       --lavanda-dark: #4C486E;
       --lavanda-soft: #F4F3FA;
       --lavanda-border: #D5D2E8;
+
+      /* 7. Tortas de Matrimonio — Rosa Champagne / Oro Rosa */
+      --boda: #B05E78;
+      --boda-dark: #823B53;
+      --boda-soft: #FDF6F8;
+      --boda-border: #E8CFD7;
     }
 
     /* Modo Alto Contraste (WCAG AAA) */
@@ -90,6 +96,10 @@
       --lavanda-dark: #252245;
       --lavanda-soft: #F1F0FA;
       --lavanda-border: #3B3766;
+      --boda: #7A2342;
+      --boda-dark: #54142B;
+      --boda-soft: #FFF1F5;
+      --boda-border: #7A2342;
     }
     html.high-contrast body { font-size: 16px; }
     html.high-contrast button,
@@ -383,6 +393,12 @@
     .tab-reservas { border-color: var(--lavanda-border); background: var(--lavanda-soft); color: var(--lavanda-dark); }
     .tab-reservas[data-active="true"] { background: var(--lavanda); color: #FFFFFF; border-color: var(--lavanda); }
 
+    .tab-boda { border-color: var(--boda-border); background: var(--boda-soft); color: var(--boda-dark); }
+    .tab-boda[data-active="true"] { background: var(--boda); color: #FFFFFF; border-color: var(--boda); }
+
+    .btn-boda { background: var(--boda); color: #FFFFFF; border-color: var(--boda); }
+    .btn-boda:hover { background: var(--boda-dark); border-color: var(--boda-dark); }
+
     /* Botones por tema */
     .btn-fucsia { background: var(--fucsia); color: #FFFFFF; border-color: var(--fucsia); }
     .btn-fucsia:hover { background: var(--fucsia-dark); }
@@ -457,6 +473,7 @@
     .card-menta { background: var(--surface); border: 1.5px solid var(--menta-border); border-radius: 20px; box-shadow: var(--shadow); }
     .card-miel { background: var(--surface); border: 1.5px solid var(--miel-border); border-radius: 20px; box-shadow: var(--shadow); }
     .card-lavanda { background: var(--surface); border: 1.5px solid var(--lavanda-border); border-radius: 20px; box-shadow: var(--shadow); }
+    .card-boda { background: var(--surface); border: 1.5px solid var(--boda-border); border-radius: 20px; box-shadow: var(--shadow); }
 
     .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
     .pill-soft { background: var(--soft); color: var(--ink); border: 1px solid var(--border); }
@@ -470,6 +487,67 @@
     .pill-miel { background: var(--miel-soft); color: var(--miel-dark); border: 1px solid var(--miel-border); }
     .pill-lavanda { background: var(--lavanda-soft); color: var(--lavanda-dark); border: 1px solid var(--lavanda-border); }
     .pill-lavanda-solid { background: var(--lavanda); color: #FFFFFF; }
+    .pill-boda { background: var(--boda-soft); color: var(--boda-dark); border: 1px solid var(--boda-border); }
+    .pill-boda-solid { background: var(--boda); color: #FFFFFF; }
+
+    /* Resaltado cuando un producto coincide con el buscador inicial */
+    .search-hit {
+      border-left: 4px solid var(--fucsia) !important;
+      background: linear-gradient(90deg, #FFF5F9 0%, #FFFFFF 65%) !important;
+    }
+    .search-hit-azul {
+      border-left: 4px solid var(--azul) !important;
+      background: linear-gradient(90deg, #EEF6FC 0%, #FFFFFF 65%) !important;
+    }
+    .match-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--fucsia);
+      color: #FFFFFF;
+      letter-spacing: 0.01em;
+    }
+    .match-pill-azul { background: var(--azul); }
+    mark.hl-term {
+      background: #FDE2EE;
+      color: var(--fucsia-dark);
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* Sección Tortas de Matrimonio */
+    .boda-hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, var(--boda-soft) 100%);
+      border: 1.5px solid var(--boda-border);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .policy-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 640px) {
+      .policy-strip { grid-template-columns: repeat(3, 1fr); }
+    }
+    .policy-item {
+      background: var(--fucsia-soft);
+      border: 1px solid var(--fucsia-border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--ink-mid);
+    }
+    .policy-item strong { color: var(--fucsia-dark); display: block; font-size: 12.5px; margin-bottom: 2px; }
 
     /* Separador sutil de patitas */
     .paw-divider {
@@ -748,50 +826,105 @@
       display: flex; flex-direction: column; align-items: center; gap: 6px;
     }
 
+    /* Marco editorial repetido en cada hoja al imprimir PDF (invisible en pantalla) */
+    .print-page-frame { display: none; }
+
     /* ==================== CONFIGURACIÓN EDITORIAL DE IMPRESIÓN PDF ==================== */
-    @page { size: letter portrait; margin: 13mm 12mm 14mm 12mm; }
+    @page { size: letter portrait; margin: 11mm 10mm 11mm 10mm; }
     @media print {
       .no-print { display: none !important; }
       section.hidden { display: block !important; }
       .cat-eyes-open, .cat-eyes-happy, .cat-paw-wash, .cat-ear-right,
       .logo-cherry-drop, .logo-frosting-bounce, .logo-sparkle,
       .cat-bye-paw, .float-heart-1, .float-heart-2, .float-heart-3 { animation: none !important; }
+
+      /* Marco elegante doble en todas las páginas impresas */
+      .print-page-frame {
+        display: block !important;
+        position: fixed;
+        inset: 0;
+        border: 1.6pt solid #D9B6C6;
+        outline: 0.6pt solid #BDD4E7;
+        outline-offset: -3.5pt;
+        border-radius: 6pt;
+        pointer-events: none;
+        z-index: 999;
+      }
+
       body {
-        background: #FFFFFF !important; color: #1F1C22 !important;
-        font-size: 11px !important; line-height: 1.38 !important;
-        -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+        background: #FFFFFF !important;
+        color: #1F1C22 !important;
+        font-size: 10.5px !important;
+        line-height: 1.34 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
-      main { max-width: 100% !important; padding: 0 !important; gap: 14px !important; }
-      .print-break { break-before: page; page-break-before: always; }
-      h1 { font-size: 24px !important; }
-      h2 { font-size: 18px !important; }
-      h3 { font-size: 13.5px !important; }
-      h2, h3, .sec-head, .group-head { break-after: avoid; page-break-after: avoid; }
-      .card, .card-fucsia, .card-azul, .card-ciruela, .card-menta, .card-miel, .card-lavanda,
-      .info-highlight-box, .gato-hero, .helados-hero, .item-row, figure {
-        box-shadow: none !important; break-inside: avoid; page-break-inside: avoid;
+      main {
+        max-width: 100% !important;
+        padding: 5.5mm 6.5mm 6mm 6.5mm !important;
+        gap: 10px !important;
       }
-      .cover { padding: 20px 22px !important; }
-      .logo-circle { width: 165px !important; height: 165px !important; }
-      .gato-avatar { width: 82px !important; height: 82px !important; }
-      .gato-hero, .helados-hero { padding: 14px 16px !important; margin-bottom: 10px !important; }
-      .size-bar { padding: 10px 14px !important; margin-bottom: 10px !important; }
-      .group-head { padding: 8px 12px !important; }
-      .item-row { padding: 6px 12px !important; }
-      .item-title { font-size: 12px !important; }
-      .item-desc { font-size: 10.5px !important; }
-      .price-tag { font-size: 12px !important; }
-      .photo-card img { height: 125px !important; }
-      .photo-card figcaption { padding: 10px !important; }
+      /* Flujo continuo inteligente: sin saltos forzados que dejen hojas medio vacías */
+      .print-break {
+        break-before: auto !important;
+        page-break-before: auto !important;
+      }
+      h1 { font-size: 21px !important; margin-bottom: 4px !important; }
+      h2 { font-size: 15.5px !important; }
+      h3 { font-size: 12.5px !important; }
+      h2, h3, .sec-head, .group-head {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+      /* Permitir que las tablas/grupos largos fluyan entre páginas cortando solo entre filas */
+      .group-box {
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+        margin-bottom: 9px !important;
+      }
+      .card, .card-fucsia, .card-azul, .card-ciruela, .card-menta, .card-miel, .card-lavanda, .card-boda,
+      .info-highlight-box, .gato-hero, .helados-hero, .boda-hero {
+        box-shadow: none !important;
+        border-radius: 10px !important;
+      }
+      /* Nunca partir una fila individual, foto, paso o tarjeta pequeña por la mitad */
+      .item-row, figure, .tier-btn, .info-highlight-box, .gato-hero, .helados-hero, .boda-hero, .cover, .policy-item {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .cover { padding: 13px 16px !important; }
+      .cover-grid { grid-template-columns: 150px 1fr !important; gap: 16px !important; }
+      .logo-circle { width: 142px !important; height: 142px !important; }
+      .cover-quote { font-size: 13px !important; margin-bottom: 5px !important; }
+      .cover-copy { font-size: 10.5px !important; margin-bottom: 6px !important; }
+      .cover-cat-peek { margin-top: 7px !important; padding: 6px 10px !important; font-size: 10px !important; }
+      .paw-divider { margin: 0 !important; }
+      .gato-avatar { width: 72px !important; height: 72px !important; }
+      .gato-hero, .helados-hero, .boda-hero { padding: 10px 13px !important; margin-bottom: 8px !important; }
+      .size-bar { padding: 9px 12px !important; margin-bottom: 8px !important; gap: 7px !important; }
+      .sec-head { padding-bottom: 5px !important; margin-bottom: 8px !important; }
+      .group-head { padding: 6px 10px !important; }
+      .item-row { padding: 4.5px 10px !important; }
+      .item-title { font-size: 11px !important; }
+      .item-desc { font-size: 9.8px !important; margin-top: 1px !important; }
+      .price-tag { font-size: 11px !important; }
+      .photo-card img { height: 105px !important; }
+      .photo-card figcaption { padding: 8px !important; }
       .screen-only-price { display: none !important; }
-      .print-only-prices { display: inline-block !important; font-size: 11px !important; font-weight: 700 !important; color: #262328 !important; }
-      .tier-btn { padding: 9px 11px !important; }
-      .grid-2 { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
-      .grid-3 { grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
+      .print-only-prices { display: inline-block !important; font-size: 10.2px !important; font-weight: 700 !important; color: #262328 !important; }
+      .tier-btn { padding: 7px 9px !important; }
+      .grid-2 { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
+      .policy-strip { grid-template-columns: repeat(3, 1fr) !important; gap: 6px !important; margin-bottom: 8px !important; }
+      .policy-item { padding: 6px 8px !important; font-size: 9.8px !important; }
+      footer { padding-top: 4px !important; font-size: 9.8px !important; }
     }
   </style>
 </head>
 <body>
+
+  <!-- Marco editorial fijo para cada página impresa en PDF -->
+  <div class="print-page-frame" aria-hidden="true"></div>
 
   <!-- Símbolo patita reutilizable -->
   <svg style="display:none;" aria-hidden="true">
@@ -817,6 +950,7 @@
           <button type="button" class="tab-btn" data-tab="all" data-active="true">Ver Todo</button>
           <button type="button" class="tab-btn" data-tab="portada" data-active="false">Portada</button>
           <button type="button" class="tab-btn tab-tortas" data-tab="tortas" data-active="false">Tortas</button>
+          <button type="button" class="tab-btn tab-boda" data-tab="matrimonios" data-active="false">Matrimonios</button>
           <button type="button" class="tab-btn tab-gato" data-tab="gatoazul" data-active="false">
             <svg width="13" height="13" style="color:currentColor;"><use href="#paw-icon" /></svg>
             El Gato Azul
@@ -853,10 +987,11 @@
         </div>
         <div class="quick-chips">
           <span style="font-size:11px; font-weight:700; color:var(--fucsia-dark); margin-right:2px;">Búsqueda rápida:</span>
+          <button type="button" class="quick-chip" onclick="applyQuickSearch('galleta')">Galleta</button>
           <button type="button" class="quick-chip" onclick="applyQuickSearch('chocolate')">Chocolate</button>
           <button type="button" class="quick-chip" onclick="applyQuickSearch('frambuesa')">Frambuesa</button>
           <button type="button" class="quick-chip" onclick="applyQuickSearch('cookies')">Cookies</button>
-          <button type="button" class="quick-chip" onclick="applyQuickSearch('barquillo')">Barquillos</button>
+          <button type="button" class="quick-chip" onclick="applyQuickSearch('matrimonio')">Matrimonio</button>
           <button type="button" class="quick-chip" onclick="applyQuickSearch('helado')">Helados</button>
           <button type="button" class="quick-chip" onclick="applyQuickSearch('salado')">Salado</button>
           <button type="button" class="quick-chip" onclick="applyQuickSearch('sin fruta')">Sin fruta</button>
@@ -1041,6 +1176,60 @@
       <div id="cakes-container"></div>
     </section>
 
+    <!-- ==================== SECCIÓN ESPECIAL: TORTAS DE MATRIMONIO (MÍNIMO 15 DÍAS) ==================== -->
+    <section data-section="matrimonios" class="print-break">
+      <div id="boda-card" class="boda-hero">
+        <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px;">
+          <div>
+            <p class="eyebrow" style="color:var(--boda-dark); margin-bottom:4px;">Diseño Artesanal a Medida · Coordinación Directa por WhatsApp</p>
+            <h2 class="serif" style="color:var(--boda-dark);">Tortas de Matrimonio</h2>
+          </div>
+          <span class="pill pill-boda-solid">Mínimo 15 días de anticipación</span>
+        </div>
+
+        <p class="cover-copy" style="margin:0;">
+          Creamos tortas de matrimonio personalizadas en nuestro taller artesanal en Concepción (1, 2 o más pisos, terminaciones finas, flores naturales y sabores de nuestra carta). Por su dedicación y diseño exclusivo, <strong>se coordinan directamente por WhatsApp</strong> con al menos <strong>15 días de anticipación</strong> y pago adelantado del 100% al confirmar diseño y fecha (datos bancarios entregados en la coordinación).
+        </p>
+
+        <div id="boda-match-badge" class="hidden"></div>
+
+        <!-- Primeros datos para iniciar conversación por WhatsApp (oculto en PDF) -->
+        <div class="no-print" style="background:#FFFFFF; border:1px solid var(--boda-border); border-radius:16px; padding:14px;">
+          <p style="margin:0 0 10px; font-size:13px; font-weight:700; color:var(--boda-dark);">
+            Completa estos primeros datos para iniciar tu cotización personalizada por WhatsApp:
+          </p>
+          <div class="order-form-grid" style="margin-top:0; background:var(--boda-soft); border-color:var(--boda-border);">
+            <div class="field-group">
+              <label for="boda-name" class="field-label">Nombre y Apellido / Novios <span class="req-star">*</span></label>
+              <input id="boda-name" type="text" class="field-input" placeholder="Ej: Camila Soto y Martín" oninput="clearBodaError('boda-name')" />
+            </div>
+            <div class="field-group">
+              <label for="boda-date" class="field-label">Fecha del matrimonio (mín. 15 días) <span class="req-star">*</span></label>
+              <input id="boda-date" type="date" class="field-input" onchange="clearBodaError('boda-date')" />
+            </div>
+            <div class="field-group">
+              <label for="boda-guests" class="field-label">Invitados estimados <span class="req-star">*</span></label>
+              <select id="boda-guests" class="field-input">
+                <option value="30 a 50 invitados">30 a 50 invitados</option>
+                <option value="50 a 80 invitados" selected>50 a 80 invitados</option>
+                <option value="80 a 120 invitados">80 a 120 invitados</option>
+                <option value="Más de 120 invitados">Más de 120 invitados</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group" style="margin-top:10px;">
+            <label for="boda-style" class="field-label">Idea de estilo, pisos o sabores deseados <span class="muted" style="font-weight:400;">(opcional)</span></label>
+            <input id="boda-style" type="text" class="field-input" placeholder="Ej: 2 pisos estilo rústico con flores naturales, sabor Amor o Panqueque Naranja..." />
+          </div>
+          <div id="boda-error" class="form-error hidden" role="alert"></div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:12px;">
+            <span class="muted">Retiro coordinado en Sector Lomas de San Sebastián · Cotización directa sin compromiso.</span>
+            <button type="button" id="boda-confirm-btn" onclick="submitWeddingInquiry()" class="btn-boda btn-rect">CONFIRMAR CONSULTA MATRIMONIO</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== PÁGINA 3 PDF: EL GATO AZUL (AZUL SERENO) ==================== -->
     <section data-section="gatoazul" class="print-break">
       <div class="gato-hero">
@@ -1122,19 +1311,19 @@
 
       <div class="grid-3" style="margin-bottom:14px;">
         <div class="card-lavanda" style="padding:16px;">
-          <span class="pill pill-lavanda-solid" style="margin-bottom:8px;">Paso 1</span>
-          <h3 class="serif">Consulta disponibilidad</h3>
-          <p class="item-desc" style="margin-top:6px;">Arma tu pedido aquí o escríbenos al <strong>+56 9 9106 3023</strong> indicando sabor, tamaño (12, 15 o 20 personas) y fecha deseada.</p>
+          <span class="pill pill-lavanda-solid" style="margin-bottom:8px;">Paso 1 · Anticipación</span>
+          <h3 class="serif">Reserva con anticipación</h3>
+          <p class="item-desc" style="margin-top:6px;">Todos los pedidos requieren <strong>mínimo 2 días de anticipación</strong> (y <strong>15 días</strong> para Tortas de Matrimonio). Escríbenos al <strong>+56 9 9106 3023</strong>.</p>
         </div>
         <div class="card-lavanda" style="padding:16px;">
-          <span class="pill pill-lavanda-solid" style="margin-bottom:8px;">Paso 2</span>
-          <h3 class="serif">Confirma tu cupo</h3>
-          <p class="item-desc" style="margin-top:6px;">Tu pedido queda agendado con el <strong>pago anticipado del 100%</strong> vía transferencia o link de pago para elaborar todo fresco especialmente para ti.</p>
+          <span class="pill pill-lavanda-solid" style="margin-bottom:8px;">Paso 2 · Pago 100%</span>
+          <h3 class="serif">Pago adelantado del 100%</h3>
+          <p class="item-desc" style="margin-top:6px;">Tu cupo queda reservado con el <strong>pago adelantado del 100%</strong>. Los <strong>datos de nuestra cuenta bancaria</strong> se entregan directamente en la coordinación por WhatsApp.</p>
         </div>
         <div class="card-lavanda" style="padding:16px;">
-          <span class="pill pill-lavanda-solid" style="margin-bottom:8px;">Paso 3</span>
-          <h3 class="serif">Retira en nuestro taller</h3>
-          <p class="item-desc" style="margin-top:6px;"><strong>Solo retiro programado</strong> en Taller Cocina — <strong>Sector Lomas de San Sebastián, Concepción</strong> <em>(dirección exacta al confirmar tu reserva)</em>.</p>
+          <span class="pill pill-lavanda-solid" style="margin-bottom:8px;">Paso 3 · Retiro</span>
+          <h3 class="serif">Retiro en nuestro taller</h3>
+          <p class="item-desc" style="margin-top:6px;"><strong>Solo retiro programado</strong> en Taller Cocina — <strong>Sector Lomas de San Sebastián, Concepción</strong> (bloques <strong>15:00 hrs</strong> o <strong>18:00 hrs</strong>; dirección exacta al confirmar).</p>
         </div>
       </div>
 
@@ -1166,6 +1355,12 @@
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
         <h2 class="serif" style="font-size:20px; color:var(--fucsia-dark);">Arma tu Pedido para WhatsApp</h2>
         <button type="button" id="clear-cart-trigger" onclick="askClearCart()" class="btn-outline-fucsia" style="padding:5px 11px; font-size:12px;">Limpiar todo</button>
+      </div>
+      <!-- Condiciones clave siempre visibles -->
+      <div class="policy-strip">
+        <div class="policy-item"><strong>1. Mínimo 2 días de anticipación</strong>Reserva tu fecha en el calendario (15 días para matrimonios).</div>
+        <div class="policy-item"><strong>2. Pago adelantado del 100%</strong>Tu pedido se agenda al recibir el pago completo.</div>
+        <div class="policy-item"><strong>3. Datos de cuenta por WhatsApp</strong>Te enviamos los datos bancarios durante la coordinación.</div>
       </div>
       <div id="cart-empty" class="cart-empty">
         Presiona <strong>"+ Agregar"</strong> en cualquier torta (12, 15 o 20 personas), producto de <strong>El Gato Azul</strong>, postre, helado artesanal o bandeja de coctelería para preparar tu mensaje directo a WhatsApp.
@@ -1390,15 +1585,18 @@
     document.getElementById('footer-cat-slot').innerHTML = createCatSVG(38, 35, false);
     document.getElementById('sent-cat-stage').innerHTML = createCatGoodbyeSVG();
 
-    // Configurar fecha mínima del calendario (mañana en adelante, sin límite superior para cumpleaños a 30+ días)
-    (function initPickupCalendar() {
-      const dateInput = document.getElementById('pickup-date');
-      const now = new Date();
-      now.setDate(now.getDate() + 1);
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      dateInput.min = `${yyyy}-${mm}-${dd}`;
+    // Configurar fechas mínimas de calendarios (Pedidos normales: +2 días · Matrimonios: +15 días)
+    function getOffsetISODate(daysAhead) {
+      const d = new Date();
+      d.setDate(d.getDate() + daysAhead);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+    (function initCalendars() {
+      document.getElementById('pickup-date').min = getOffsetISODate(2);
+      document.getElementById('boda-date').min = getOffsetISODate(15);
     })();
 
     // Borde festoneado del logo
@@ -1636,6 +1834,31 @@
       return parsed.include.every(tok => text.includes(tok));
     }
 
+    // Resaltar visualmente término buscado + etiqueta pequeña "Filtrado por tu selección"
+    function escapeHtml(str) {
+      return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function highlightText(rawText, parsed) {
+      const safe = escapeHtml(rawText);
+      if (!parsed || !parsed.active || parsed.include.length === 0) return safe;
+      let result = safe;
+      parsed.include.forEach(tok => {
+        if (tok.length < 2) return;
+        // Accent-friendly pattern for Spanish vowels
+        const pat = tok.replace(/[aá]/g, '[aá]').replace(/[eé]/g, '[eé]').replace(/[ií]/g, '[ií]').replace(/[oó]/g, '[oó]').replace(/[uúü]/g, '[uúü]');
+        try {
+          const re = new RegExp(`(${pat})`, 'gi');
+          result = result.replace(re, '<mark class="hl-term">$1</mark>');
+        } catch (_) {}
+      });
+      return result;
+    }
+    function renderMatchBadge(parsed, isAzul) {
+      if (!parsed || !parsed.active) return '';
+      const q = escapeHtml(searchQuery.trim());
+      return `<span class="match-pill ${isAzul ? 'match-pill-azul' : ''}">★ Filtrado por tu selección: “${q}”</span>`;
+    }
+
     // Selector con tema por categoría (fucsia | azul | ciruela | menta | miel)
     function renderSelectControl(itemKey, price, label, theme) {
       const qty = cart[itemKey] ? cart[itemKey].qty : 0;
@@ -1686,12 +1909,13 @@
     function renderAll() {
       const parsed = parseSearch(searchQuery);
       const c1 = renderCakes(parsed);
+      const cBoda = renderMatrimoniosMatch(parsed);
       const c2 = renderGatoAzul(parsed);
       const c3 = renderPostres(parsed);
       const c4 = renderHelados(parsed);
       const c5 = renderCocteleria(parsed);
 
-      const totalFound = c1 + c2 + c3 + c4 + c5;
+      const totalFound = c1 + cBoda + c2 + c3 + c4 + c5;
       const statusEl = document.getElementById('search-status');
       const clearBtn = document.getElementById('clear-search-btn');
 
@@ -1699,10 +1923,11 @@
         clearBtn.classList.remove('hidden');
         statusEl.classList.remove('hidden');
         statusEl.innerHTML = totalFound > 0
-          ? `<span><strong>${totalFound} producto(s)</strong> coinciden con “${searchQuery.trim()}” en todo el catálogo.</span>`
-          : `<span>No encontramos coincidencias exactas para “${searchQuery.trim()}”. Prueba con <em>cookies, alfajor, barquillo, chocolate, manjar, helado</em> o <em>salado</em>.</span>`;
+          ? `<span><strong>${totalFound} resultado(s)</strong> destacados por tu selección inicial “${escapeHtml(searchQuery.trim())}”.</span>`
+          : `<span>No encontramos coincidencias exactas para “${escapeHtml(searchQuery.trim())}”. Prueba con <em>galleta, cookies, alfajor, matrimonio, chocolate, helado</em> o <em>salado</em>.</span>`;
         toggleSection('portada', false);
         toggleSection('tortas', c1 > 0);
+        toggleSection('matrimonios', cBoda > 0);
         toggleSection('gatoazul', c2 > 0);
         toggleSection('postres', c3 > 0);
         toggleSection('helados', c4 > 0);
@@ -1713,6 +1938,28 @@
         statusEl.classList.add('hidden');
         applyTabVisibility();
       }
+    }
+
+    function renderMatrimoniosMatch(parsed) {
+      const card = document.getElementById('boda-card');
+      const badge = document.getElementById('boda-match-badge');
+      if (!parsed.active) {
+        card.classList.remove('search-hit');
+        badge.classList.add('hidden');
+        badge.innerHTML = '';
+        return 0;
+      }
+      const hay = 'torta tortas matrimonio matrimonios boda bodas novios pisos personalizada flores evento 15 dias';
+      if (matchesSearch(hay, parsed)) {
+        card.classList.add('search-hit');
+        badge.innerHTML = renderMatchBadge(parsed, false);
+        badge.classList.remove('hidden');
+        return 1;
+      }
+      card.classList.remove('search-hit');
+      badge.classList.add('hidden');
+      badge.innerHTML = '';
+      return 0;
     }
 
     function toggleSection(name, visible) {
@@ -1778,13 +2025,14 @@
               const itemKey = `${item.name} (${selectedSize})`;
               const inCart = Boolean(cart[itemKey]);
               return `
-                <div class="item-row ${inCart ? 'ic-fucsia' : ''}">
+                <div class="item-row ${inCart ? 'ic-fucsia' : ''} ${parsed.active ? 'search-hit' : ''}">
                   <div class="item-info">
                     <div class="item-title">
-                      <span>${item.name}</span>
+                      <span>${highlightText(item.name, parsed)}</span>
+                      ${renderMatchBadge(parsed, false)}
                       ${item.star ? '<span class="pill pill-fucsia">Estrella 2027</span>' : ''}
                     </div>
-                    <p class="item-desc">${item.desc}</p>
+                    <p class="item-desc">${highlightText(item.desc, parsed)}</p>
                   </div>
                   <div class="item-right">
                     <span class="serif price-tag screen-only-price" style="color:var(--fucsia-dark);">${formatCLP(price)}</span>
@@ -1835,10 +2083,13 @@
               const inCart = Boolean(cart[itemKey]);
               const printPair = `${group.labels.chica}: ${formatCLP(item.prices.chica)} · ${group.labels.grande}: ${formatCLP(item.prices.grande)}`;
               return `
-                <div class="item-row ${inCart ? 'ic-azul' : ''}">
+                <div class="item-row ${inCart ? 'ic-azul' : ''} ${parsed.active ? 'search-hit-azul' : ''}">
                   <div class="item-info">
-                    <div class="item-title" style="color:var(--azul-dark);">${item.name}</div>
-                    <p class="item-desc">${item.desc}</p>
+                    <div class="item-title" style="color:var(--azul-dark);">
+                      <span>${highlightText(item.name, parsed)}</span>
+                      ${renderMatchBadge(parsed, true)}
+                    </div>
+                    <p class="item-desc">${highlightText(item.desc, parsed)}</p>
                   </div>
                   <div class="item-right">
                     <span class="serif price-tag screen-only-price" style="color:var(--azul-dark);">${formatCLP(price)}</span>
@@ -1867,14 +2118,17 @@
         count++;
         const inCart = Boolean(cart[p.name]);
         const card = document.createElement('div');
-        card.className = `card-ciruela ${inCart ? 'ic-ciruela' : ''}`;
+        card.className = `card-ciruela ${inCart ? 'ic-ciruela' : ''} ${parsed.active ? 'search-hit' : ''}`;
         card.style.cssText = 'padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;';
         card.innerHTML = `
           <div>
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div>
-                <span class="pill ${p.badgeClass}" style="margin-bottom:6px;">${p.badge}</span>
-                <h3 class="serif" style="font-size:18px; color:var(--ciruela-dark);">${p.title}</h3>
+                <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:6px;">
+                  <span class="pill ${p.badgeClass}">${p.badge}</span>
+                  ${renderMatchBadge(parsed, false)}
+                </div>
+                <h3 class="serif" style="font-size:18px; color:var(--ciruela-dark);">${highlightText(p.title, parsed)}</h3>
               </div>
               <span class="serif" style="font-size:19px; font-weight:700; color:var(--ciruela-dark);">${formatCLP(p.price)}</span>
             </div>
@@ -1892,16 +2146,17 @@
         count++;
         const inCart = Boolean(cart[p.name]);
         const fig = document.createElement('figure');
-        fig.className = `card-ciruela photo-card ${inCart ? 'ic-ciruela' : ''}`;
+        fig.className = `card-ciruela photo-card ${inCart ? 'ic-ciruela' : ''} ${parsed.active ? 'search-hit' : ''}`;
         fig.innerHTML = `
           <img src="${p.img}" alt="${p.title} — Dulcería Caroliz" />
           <figcaption>
             <div>
+              ${parsed.active ? `<div style="margin-bottom:5px;">${renderMatchBadge(parsed, false)}</div>` : ''}
               <div style="display:flex; justify-content:space-between; align-items:baseline; gap:6px;">
-                <h3 class="serif" style="font-size:15.5px; color:var(--ciruela-dark);">${p.title}</h3>
+                <h3 class="serif" style="font-size:15.5px; color:var(--ciruela-dark);">${highlightText(p.title, parsed)}</h3>
                 <span class="serif" style="font-weight:700; color:var(--ciruela-dark);">${formatCLP(p.price)}</span>
               </div>
-              <p>${p.desc}</p>
+              <p>${highlightText(p.desc, parsed)}</p>
             </div>
             <div style="display:flex; justify-content:flex-end;">
               ${renderSelectControl(p.name, p.price, '+ Agregar pote', 'ciruela')}
@@ -1939,10 +2194,13 @@
             const itemKey = `${h.name} (${sizeLabel})`;
             const inCart = Boolean(cart[itemKey]);
             return `
-              <div class="item-row ${inCart ? 'ic-menta' : ''}">
+              <div class="item-row ${inCart ? 'ic-menta' : ''} ${parsed.active ? 'search-hit' : ''}">
                 <div class="item-info">
-                  <div class="item-title" style="color:var(--menta-dark);">${h.name}</div>
-                  <p class="item-desc">${h.desc}</p>
+                  <div class="item-title" style="color:var(--menta-dark);">
+                    <span>${highlightText(h.name, parsed)}</span>
+                    ${renderMatchBadge(parsed, false)}
+                  </div>
+                  <p class="item-desc">${highlightText(h.desc, parsed)}</p>
                 </div>
                 <div class="item-right">
                   <span class="serif price-tag screen-only-price" style="color:var(--menta-dark);">${formatCLP(price)}</span>
@@ -1979,10 +2237,14 @@
               const itemKey = `${item.name} (${item.qty})`;
               const inCart = Boolean(cart[itemKey]);
               return `
-                <div class="item-row ${inCart ? 'ic-miel' : ''}">
+                <div class="item-row ${inCart ? 'ic-miel' : ''} ${parsed.active ? 'search-hit' : ''}">
                   <div class="item-info">
-                    <div class="item-title" style="color:var(--miel-dark);">${item.name} <span class="muted" style="font-weight:400;">(${item.qty})</span></div>
-                    <p class="item-desc">${item.desc}</p>
+                    <div class="item-title" style="color:var(--miel-dark);">
+                      <span>${highlightText(item.name, parsed)}</span>
+                      <span class="muted" style="font-weight:400;">(${item.qty})</span>
+                      ${renderMatchBadge(parsed, false)}
+                    </div>
+                    <p class="item-desc">${highlightText(item.desc, parsed)}</p>
                   </div>
                   <div class="item-right">
                     <span class="serif price-tag" style="color:var(--miel-dark);">${formatCLP(item.price)}</span>
@@ -2147,9 +2409,13 @@
         showFormError('Por favor ingresa tu Nombre y Apellido (obligatorio) para poder enviar el pedido.', 'customer-name');
         return;
       }
-      // Validación obligatoria: Fecha de reserva en calendario
+      // Validación obligatoria: Fecha de reserva en calendario (mínimo 2 días de anticipación)
       if (!dateVal) {
-        showFormError('Por favor selecciona la fecha de retiro en el calendario.', 'pickup-date');
+        showFormError('Por favor selecciona la fecha de retiro en el calendario (mínimo 2 días de anticipación).', 'pickup-date');
+        return;
+      }
+      if (dateVal < getOffsetISODate(2)) {
+        showFormError('Los pedidos requieren al menos 2 días de anticipación. Por favor elige una fecha posterior.', 'pickup-date');
         return;
       }
       if (slotVal.includes('específico') && !customTimeVal) {
@@ -2162,9 +2428,61 @@
       const firstName = nameParts[0];
       document.getElementById('sent-modal-title').textContent = `¡Gracias, ${firstName}! Tu pedido está listo`;
       document.getElementById('sent-modal-detail').innerHTML =
-        `Reserva consultada para <strong>${formatSpanishDate(dateVal)}</strong> (${slotVal}${customTimeVal ? ` · nota horario: “${customTimeVal}”` : ''}).`;
+        `Reserva consultada para <strong>${formatSpanishDate(dateVal)}</strong> (${slotVal}${customTimeVal ? ` · nota horario: “${customTimeVal}”` : ''}).<br/><em>Recuerda: pago adelantado del 100% (te enviaremos los datos bancarios por WhatsApp).</em>`;
 
       // Abrir primero la tarjeta de despedida de El Gato Azul; el usuario abre WhatsApp desde el botón de la tarjeta
+      document.getElementById('sent-modal').classList.remove('hidden');
+    }
+
+    // ==================== CONSULTA TORTAS DE MATRIMONIO (MÍNIMO 15 DÍAS) ====================
+    function clearBodaError(fieldId) {
+      const el = document.getElementById(fieldId);
+      if (el) el.classList.remove('field-invalid');
+      const err = document.getElementById('boda-error');
+      err.classList.add('hidden');
+      err.textContent = '';
+    }
+    function showBodaError(msg, fieldId) {
+      const err = document.getElementById('boda-error');
+      err.textContent = msg;
+      err.classList.remove('hidden');
+      const el = document.getElementById(fieldId);
+      if (el) { el.classList.add('field-invalid'); el.focus(); }
+    }
+    function submitWeddingInquiry() {
+      const err = document.getElementById('boda-error');
+      err.classList.add('hidden');
+      const nameVal = document.getElementById('boda-name').value.trim();
+      const dateVal = document.getElementById('boda-date').value;
+      const guestsVal = document.getElementById('boda-guests').value;
+      const styleVal = document.getElementById('boda-style').value.trim();
+
+      const parts = nameVal.split(/\s+/).filter(Boolean);
+      if (parts.length < 2 || nameVal.length < 4) {
+        showBodaError('Por favor ingresa Nombre y Apellido (o nombre de los novios) para iniciar la cotización.', 'boda-name');
+        return;
+      }
+      if (!dateVal) {
+        showBodaError('Por favor selecciona la fecha del matrimonio en el calendario (mínimo 15 días de anticipación).', 'boda-date');
+        return;
+      }
+      if (dateVal < getOffsetISODate(15)) {
+        showBodaError('Las tortas de matrimonio requieren al menos 15 días de anticipación. Por favor selecciona una fecha posterior.', 'boda-date');
+        return;
+      }
+
+      let msg = `Hola Dulcería Caroliz! Soy *${nameVal}*.\n`;
+      msg += `Quiero cotizar una *Torta de Matrimonio* personalizada:\n`;
+      msg += `Fecha del matrimonio: ${formatSpanishDate(dateVal)}\n`;
+      msg += `Invitados estimados: ${guestsVal}\n`;
+      if (styleVal) msg += `Idea de estilo / sabores: ${styleVal}\n`;
+      msg += `\nQuedo atento/a para coordinar sabores, diseño y datos de reserva.`;
+
+      const waUrl = 'https://wa.me/56991063023?text=' + encodeURIComponent(msg);
+      document.getElementById('reopen-wa-link').href = waUrl;
+      document.getElementById('sent-modal-title').textContent = `¡Felicidades, ${parts[0]}! Tu consulta de matrimonio está lista`;
+      document.getElementById('sent-modal-detail').innerHTML =
+        `Matrimonio para el <strong>${formatSpanishDate(dateVal)}</strong> (${guestsVal}). Presiona <strong>Abrir en WhatsApp</strong> para conversar directamente sobre tu torta soñada.`;
       document.getElementById('sent-modal').classList.remove('hidden');
     }
 
