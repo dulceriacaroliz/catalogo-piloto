@@ -254,7 +254,7 @@
     .pilot-banner strong { color: var(--fucsia-dark); }
     .pilot-banner .cat-tag { color: var(--azul-dark); font-weight: 700; }
 
-    /* Header sticky */
+    /* Header sticky ultra-compacto y calmo (#1) */
     header {
       position: sticky;
       top: 0;
@@ -266,99 +266,106 @@
     .nav-wrap {
       max-width: 1050px;
       margin: 0 auto;
-      padding: 10px 14px;
+      padding: 6px 12px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 6px;
     }
     .nav-top {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-    .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .nav-brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 5px;
+      padding-bottom: 1px;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .nav-tabs button {
+      font-size: 11.5px;
+      padding: 4px 10px;
+      white-space: nowrap;
+      border-width: 1px;
+      border-color: #E2DAE0;
+      background: #FAF8F9;
+      color: var(--ink-mid);
+      flex-shrink: 0;
+    }
+    .nav-tabs button:hover { background: #F2ECF0; color: var(--ink); }
+    .nav-tabs button[data-active="true"] {
+      background: var(--fucsia);
+      color: #FFFFFF;
+      border-color: var(--fucsia);
+    }
+    .nav-tabs .tab-gato {
+      border-color: var(--azul-border);
+      background: #F4F8FC;
+      color: var(--azul-dark);
+    }
+    .nav-tabs .tab-gato[data-active="true"] {
+      background: var(--azul) !important;
+      color: #FFFFFF !important;
+      border-color: var(--azul) !important;
+    }
+    .nav-actions button {
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-width: 1px;
+    }
 
-    /* ==================== BUSCADOR DESTACADO (#2) ==================== */
+    /* Buscador destacado fuera del header sticky para no invadir pantalla móvil */
+    .search-section-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
     .search-box-shell {
       background: linear-gradient(90deg, var(--fucsia-soft) 0%, #F7F2FA 50%, var(--azul-soft) 100%);
-      border: 2px solid var(--fucsia);
+      border: 1.5px solid var(--fucsia-border);
       border-radius: 16px;
-      padding: 8px 10px;
-      box-shadow: 0 4px 14px rgba(196, 46, 109, 0.11);
+      padding: 9px 11px;
+      box-shadow: 0 3px 12px rgba(196, 46, 109, 0.08);
       display: flex;
       flex-direction: column;
       gap: 7px;
     }
-    .search-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-    }
+    .search-bar { display: flex; align-items: center; gap: 8px; width: 100%; }
     .search-icon-wrap {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
+      width: 30px; height: 30px; border-radius: 9px;
       background: linear-gradient(135deg, var(--fucsia), var(--azul));
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .search-input {
-      flex: 1;
-      min-width: 0;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 500;
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--fucsia-border);
-      background: #FFFFFF;
-      color: var(--ink);
-      outline: none;
+      flex: 1; min-width: 0; font-family: inherit; font-size: 13.5px; font-weight: 500;
+      padding: 7px 11px; border-radius: 10px; border: 1.5px solid var(--fucsia-border);
+      background: #FFFFFF; color: var(--ink); outline: none;
     }
     .search-input::placeholder { color: #7C6E79; }
-    .search-input:focus {
-      border-color: var(--fucsia);
-      box-shadow: 0 0 0 3px rgba(196, 46, 109, 0.16);
-    }
-    .quick-chips {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-    }
+    .search-input:focus { border-color: var(--fucsia); box-shadow: 0 0 0 3px rgba(196, 46, 109, 0.14); }
+    .quick-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
     .quick-chip {
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: #FFFFFF;
-      color: var(--ink-mid);
-      cursor: pointer;
+      font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: #FFFFFF; color: var(--ink-mid); cursor: pointer;
     }
-    .quick-chip:hover {
-      border-color: var(--fucsia);
-      color: var(--fucsia-dark);
-      background: var(--fucsia-soft);
-    }
+    .quick-chip:hover { border-color: var(--fucsia); color: var(--fucsia-dark); background: var(--fucsia-soft); }
     .search-status {
-      max-width: 1050px;
-      margin: 0 auto;
-      padding: 0 14px 8px;
-      font-size: 12.5px;
-      color: var(--fucsia-dark);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      padding: 4px 6px 0; font-size: 12.5px; color: var(--fucsia-dark);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
     }
 
     /* Botones generales + Pestañas con color propio por categoría (#3) */
@@ -383,30 +390,75 @@
     button:focus-visible, .btn-link:focus-visible { outline: 2px solid var(--fucsia); outline-offset: 2px; }
     button[data-active="true"] { background: var(--fucsia); color: #FFFFFF; border-color: var(--fucsia); }
 
-    /* Colores distintivos por pestaña */
-    .tab-tortas { border-color: var(--fucsia-border); background: var(--fucsia-soft); color: var(--fucsia-dark); }
-    .tab-tortas[data-active="true"] { background: var(--fucsia); color: #FFFFFF; border-color: var(--fucsia); }
-
-    .tab-gato { border-color: var(--azul-border); background: var(--azul-soft); color: var(--azul-dark); }
-    .tab-gato[data-active="true"], .gato-btn[data-active="true"] { background: var(--azul) !important; color: #FFFFFF !important; border-color: var(--azul) !important; }
-
-    .tab-postres { border-color: var(--ciruela-border); background: var(--ciruela-soft); color: var(--ciruela-dark); }
-    .tab-postres[data-active="true"] { background: var(--ciruela); color: #FFFFFF; border-color: var(--ciruela); }
-
-    .tab-helados { border-color: var(--menta-border); background: var(--menta-soft); color: var(--menta-dark); }
-    .tab-helados[data-active="true"], .ice-btn[data-active="true"] { background: var(--menta) !important; color: #FFFFFF !important; border-color: var(--menta) !important; }
-
-    .tab-coctel { border-color: var(--miel-border); background: var(--miel-soft); color: var(--miel-dark); }
-    .tab-coctel[data-active="true"] { background: var(--miel); color: #FFFFFF; border-color: var(--miel); }
-
-    .tab-reservas { border-color: var(--lavanda-border); background: var(--lavanda-soft); color: var(--lavanda-dark); }
-    .tab-reservas[data-active="true"] { background: var(--lavanda); color: #FFFFFF; border-color: var(--lavanda); }
-
-    .tab-boda { border-color: var(--boda-border); background: var(--boda-soft); color: var(--boda-dark); }
-    .tab-boda[data-active="true"] { background: var(--boda); color: #FFFFFF; border-color: var(--boda); }
-
+    /* Botones de control interno de secciones (conservan color propio por categoría) */
+    .gato-btn[data-active="true"] { background: var(--azul) !important; color: #FFFFFF !important; border-color: var(--azul) !important; }
+    .ice-btn[data-active="true"] { background: var(--menta) !important; color: #FFFFFF !important; border-color: var(--menta) !important; }
     .btn-boda { background: var(--boda); color: #FFFFFF; border-color: var(--boda); }
     .btn-boda:hover { background: var(--boda-dark); border-color: var(--boda-dark); }
+
+    /* Título centrado Catálogo 2027 con cupcake + torta (#2) */
+    .catalog-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 2px 0 8px;
+      text-align: center;
+    }
+    .catalog-title-row h1 { margin: 0; }
+
+    /* Botonera multi-tamaño (12p / 15p / 20p simultáneos en una torta #3) */
+    .multi-size-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .size-add-btn {
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--fucsia-border);
+      background: #FFFFFF;
+      color: var(--fucsia-dark);
+      font-weight: 700;
+    }
+    .size-add-btn:hover { background: var(--fucsia-soft); border-color: var(--fucsia); }
+    .size-qty-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--fucsia-soft);
+      border: 1.5px solid var(--fucsia);
+      border-radius: 10px;
+      padding: 2px 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--fucsia-dark);
+    }
+    .size-qty-chip button {
+      width: 22px; height: 22px; padding: 0; border-radius: 50%; border: none;
+      background: var(--fucsia); color: #FFFFFF; font-size: 14px; line-height: 1;
+    }
+
+    /* Bloque de accesos a Instagram al final del catálogo (#4) */
+    .ig-footer-card {
+      background: linear-gradient(135deg, var(--fucsia-soft) 0%, #F7F2FA 55%, var(--azul-soft) 100%);
+      border: 1.5px solid var(--fucsia-border);
+      border-radius: 22px;
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .ig-icon-badge {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, #C42E6D 0%, #884D84 55%, #4D7EA8 100%);
+      color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
 
     /* Botones por tema */
     .btn-fucsia { background: var(--fucsia); color: #FFFFFF; border-color: var(--fucsia); }
@@ -955,32 +1007,38 @@
   <header class="no-print">
     <div class="nav-wrap">
       <div class="nav-top">
-        <div class="nav-tabs">
-          <button type="button" class="tab-btn" data-tab="all" data-active="true">Ver Todo</button>
-          <button type="button" class="tab-btn" data-tab="portada" data-active="false">Portada</button>
-          <button type="button" class="tab-btn tab-tortas" data-tab="tortas" data-active="false">Tortas</button>
-          <button type="button" class="tab-btn tab-boda" data-tab="matrimonios" data-active="false">Matrimonios</button>
-          <button type="button" class="tab-btn tab-gato" data-tab="gatoazul" data-active="false">
-            <svg width="13" height="13" style="color:currentColor;"><use href="#paw-icon" /></svg>
-            El Gato Azul
-          </button>
-          <button type="button" class="tab-btn tab-postres" data-tab="postres" data-active="false">Postres</button>
-          <button type="button" class="tab-btn tab-helados" data-tab="helados" data-active="false">Helados</button>
-          <button type="button" class="tab-btn tab-coctel" data-tab="cocteleria" data-active="false">Coctelería</button>
-          <button type="button" class="tab-btn tab-reservas" data-tab="reservas" data-active="false">Cómo Pedir</button>
-        </div>
+        <span class="nav-brand">Dulcería Caroliz</span>
         <div class="nav-actions">
-          <button type="button" id="contrast-btn" onclick="toggleContrast()" aria-pressed="false">Alto Contraste</button>
+          <button type="button" id="contrast-btn" onclick="toggleContrast()" aria-pressed="false" title="Alternar alto contraste">Contraste</button>
+          <button type="button" onclick="window.print()" title="Guardar o imprimir PDF">PDF</button>
           <button type="button" class="btn-fucsia" onclick="scrollToCart()">Pedido (<span id="cart-count">0</span>)</button>
-          <button type="button" class="btn-outline-fucsia" onclick="window.print()">Guardar PDF</button>
         </div>
       </div>
+      <nav class="nav-tabs" aria-label="Secciones del catálogo">
+        <button type="button" class="tab-btn" data-tab="all" data-active="true">Todo</button>
+        <button type="button" class="tab-btn" data-tab="portada" data-active="false">Portada</button>
+        <button type="button" class="tab-btn" data-tab="tortas" data-active="false">Tortas</button>
+        <button type="button" class="tab-btn" data-tab="matrimonios" data-active="false">Matrimonios</button>
+        <button type="button" class="tab-btn tab-gato" data-tab="gatoazul" data-active="false">
+          <svg width="12" height="12" style="color:currentColor;"><use href="#paw-icon" /></svg>
+          El Gato Azul
+        </button>
+        <button type="button" class="tab-btn" data-tab="postres" data-active="false">Postres</button>
+        <button type="button" class="tab-btn" data-tab="helados" data-active="false">Helados</button>
+        <button type="button" class="tab-btn" data-tab="cocteleria" data-active="false">Coctelería</button>
+        <button type="button" class="tab-btn" data-tab="reservas" data-active="false">Cómo Pedir</button>
+      </nav>
+    </div>
+  </header>
 
-      <!-- Buscador Inteligente Destacado (#2) + Chips rápidos (#7) -->
+  <main>
+
+    <!-- Buscador rápido (destacado al inicio, no invade la pantalla al hacer scroll) -->
+    <div class="search-section-wrap no-print">
       <div class="search-box-shell">
         <div class="search-bar">
           <div class="search-icon-wrap" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
           </div>
@@ -988,7 +1046,7 @@
             id="smart-search"
             type="text"
             class="search-input"
-            placeholder="¿Qué buscas hoy? Ej: 'chocolate sin fruta', 'cookies', 'alfajor', 'helado', '12 personas'..."
+            placeholder="¿Qué buscas hoy? Ej: 'galleta', 'chocolate sin fruta', 'cookies', 'helado', '12 personas'..."
             oninput="handleSmartSearch(this.value)"
             aria-label="¿Qué buscas hoy? Describe el producto que deseas encontrar"
           />
@@ -1006,11 +1064,8 @@
           <button type="button" class="quick-chip" onclick="applyQuickSearch('sin fruta')">Sin fruta</button>
         </div>
       </div>
+      <div id="search-status" class="search-status hidden"></div>
     </div>
-    <div id="search-status" class="search-status hidden"></div>
-  </header>
-
-  <main>
 
     <!-- ==================== PÁGINA 1 PDF: PORTADA ==================== -->
     <section data-section="portada" class="card cover">
@@ -1080,9 +1135,29 @@
         </div>
 
         <div>
-          <p class="eyebrow">Alta Pastelería, Helados &amp; Coctelería Artesanal · Concepción</p>
-          <h1 class="serif">Catálogo 2027</h1>
-          <p class="serif cover-quote">“Desde 2006 creando dulzura — hecho en casa a mano, con dedicación e ingredientes de verdad.”</p>
+          <p class="eyebrow" style="text-align:center;">Alta Pastelería, Helados &amp; Coctelería Artesanal · Concepción</p>
+          <!-- Título centrado con pequeño cupcake al inicio y torta al final (#2) -->
+          <div class="catalog-title-row">
+            <svg width="28" height="30" viewBox="0 0 36 40" fill="none" aria-hidden="true">
+              <path d="M 8,21 L 11,35 C 11.3,36.5 24.7,36.5 25,35 L 28,21 Z" fill="#FFFFFF" stroke="#262328" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M 14,22 L 15,35.5 M 18,22 L 18,36 M 22,22 L 21,35.5" stroke="#C6924E" stroke-width="1.1"/>
+              <path d="M 7,21 C 4,17 8,12 13,12 C 11,8 15,5 18,5 C 21,5 25,8 23,12 C 28,12 32,17 29,21 Z" fill="#FDF2F6" stroke="#262328" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="18" cy="4.2" r="2.8" fill="#C42E6D"/>
+            </svg>
+            <h1 class="serif">Catálogo 2027</h1>
+            <svg width="32" height="30" viewBox="0 0 44 38" fill="none" aria-hidden="true">
+              <line x1="4" y1="30" x2="40" y2="30" stroke="#262328" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M 18,30 L 17,35 L 27,35 L 26,30" stroke="#262328" stroke-width="1.5"/>
+              <line x1="13" y1="35" x2="31" y2="35" stroke="#262328" stroke-width="1.8" stroke-linecap="round"/>
+              <rect x="8" y="13" width="28" height="17" rx="3" fill="#FDF2F6" stroke="#262328" stroke-width="1.8"/>
+              <path d="M 8,18 Q 13,22 18,18 Q 22,22 26,18 Q 31,22 36,18" stroke="#C42E6D" stroke-width="1.4" fill="none"/>
+              <line x1="9" y1="24" x2="35" y2="24" stroke="#C6924E" stroke-width="1.2" stroke-dasharray="3 2"/>
+              <circle cx="17" cy="9.5" r="2.7" fill="#C42E6D"/>
+              <circle cx="27" cy="9.5" r="2.7" fill="#C42E6D"/>
+              <circle cx="22" cy="7.5" r="3.1" fill="#C42E6D"/>
+            </svg>
+          </div>
+          <p class="serif cover-quote" style="text-align:center;">“Desde 2006 creando dulzura — hecho en casa a mano, con dedicación e ingredientes de verdad.”</p>
           <p class="cover-copy">
             Tortas artesanales en <strong>12, 15 y 20 personas</strong>, postres en pote, helados artesanales, coctelería salada y dulce, y nuestra línea especial de galletas y antojos firmada por <strong>El Gato Azul</strong>. Elaborado con crema fresca, <strong>manjar de primera calidad</strong> y cero premezclas.
           </p>
@@ -1122,12 +1197,13 @@
           <span class="muted no-print">Toca <strong>+ Agregar</strong> en cualquier torta para sumarla a tu pedido.</span>
         </div>
 
-        <!-- Filtros agrupados juntos arriba (#5): Tamaño inmediatamente arriba de Carta (Estrella / Completa) -->
+        <!-- Filtros agrupados juntos arriba: incluye "Todos los tamaños" (#3) -->
         <div class="filter-cluster no-print">
           <div class="filter-row">
             <span class="filter-label">1. Tamaño:</span>
+            <button type="button" class="size-btn" data-size="all" data-active="true">Todos los tamaños</button>
             <button type="button" class="size-btn" data-size="12p" data-active="false">12 personas</button>
-            <button type="button" class="size-btn" data-size="15p" data-active="true">15 personas</button>
+            <button type="button" class="size-btn" data-size="15p" data-active="false">15 personas</button>
             <button type="button" class="size-btn" data-size="20p" data-active="false">20 personas</button>
           </div>
           <div class="filter-row">
@@ -1437,6 +1513,30 @@
             <button type="button" id="wa-send-btn" onclick="submitWhatsAppOrder()" class="btn-fucsia btn-rect">CONFIRMAR PEDIDO</button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACCESOS A INSTAGRAM AL FINAL DEL CATÁLOGO (#4) ==================== -->
+    <section class="ig-footer-card">
+      <div style="display:flex; align-items:center; gap:14px; flex:1 1 280px;">
+        <div class="ig-icon-badge" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow" style="margin-bottom:2px;">Síguenos y mira nuestras tortas reales</p>
+          <h3 class="serif" style="font-size:19px; color:var(--ink);">Instagram: @dulceriacaroliz</h3>
+          <p class="muted" style="margin-top:3px;">
+            Fotos del taller, sabores de temporada, lanzamientos de <strong>El Gato Azul</strong> y avisos de cupos semanales en Concepción.
+          </p>
+        </div>
+      </div>
+      <div class="no-print" style="display:flex; flex-wrap:wrap; gap:8px;">
+        <a href="https://www.instagram.com/dulceriacaroliz/" target="_blank" rel="noopener" class="btn-link btn-fucsia btn-rect">Ir a @dulceriacaroliz en Instagram →</a>
+        <a href="https://wa.me/56991063023" target="_blank" rel="noopener" class="btn-link btn-outline-azul btn-rect">WhatsApp Directo</a>
       </div>
     </section>
 
@@ -1803,7 +1903,7 @@
 
     // ==================== ESTADO ====================
     let activeTab = 'all';
-    let selectedSize = '15p';
+    let selectedSize = 'all'; // 'all' (12p, 15p y 20p simultáneos) | '12p' | '15p' | '20p'
     let selectedLine = null;
     let cakeView = 'stars';
     let selectedGatoSize = 'chica';
@@ -1892,7 +1992,7 @@
       const btn = document.getElementById('contrast-btn');
       btn.dataset.active = String(isHC);
       btn.setAttribute('aria-pressed', String(isHC));
-      btn.textContent = isHC ? 'Vista Normal' : 'Alto Contraste';
+      btn.textContent = isHC ? 'Normal' : 'Contraste';
       try { localStorage.setItem('dc_high_contrast', isHC ? '1' : '0'); } catch (_) {}
     }
     (function () {
@@ -1982,13 +2082,39 @@
       });
     }
 
+    function renderMultiSizeControls(itemName, prices) {
+      const sizes = ['12p', '15p', '20p'];
+      return `<div class="multi-size-controls no-print">` + sizes.map(sz => {
+        const price = prices[sz];
+        const key = `${itemName} (${sz})`;
+        const safeKey = escapeQuotes(key);
+        const qty = cart[key] ? cart[key].qty : 0;
+        if (qty > 0) {
+          return `
+            <span class="size-qty-chip">
+              <span>${sz}</span>
+              <button type="button" onclick="removeItem('${safeKey}')" aria-label="Quitar ${sz}">−</button>
+              <span>${qty}</span>
+              <button type="button" onclick="addItem('${safeKey}', ${price})" aria-label="Sumar ${sz}">+</button>
+            </span>
+          `;
+        }
+        return `<button type="button" class="size-add-btn" onclick="addItem('${safeKey}', ${price})">+ ${sz} · ${formatCLP(price)}</button>`;
+      }).join('') + `</div>`;
+    }
+
     function renderCakes(parsed) {
-      const sizeLabels = { '12p': '12 personas', '15p': '15 personas', '20p': '20 personas' };
+      const sizeLabels = { all: 'Todos los tamaños (12p / 15p / 20p)', '12p': '12 personas', '15p': '15 personas', '20p': '20 personas' };
       document.querySelectorAll('.size-btn').forEach(b => b.dataset.active = String(b.dataset.size === selectedSize));
 
       CAKE_GROUPS.forEach(g => {
-        document.getElementById(`tier-label-${g.id}`).textContent = sizeLabels[selectedSize];
-        document.getElementById(`tier-price-${g.id}`).textContent = formatCLP(g.prices[selectedSize]);
+        if (selectedSize === 'all') {
+          document.getElementById(`tier-label-${g.id}`).textContent = `12p ${formatCLP(g.prices['12p'])} · 15p ${formatCLP(g.prices['15p'])}`;
+          document.getElementById(`tier-price-${g.id}`).textContent = `20p ${formatCLP(g.prices['20p'])}`;
+        } else {
+          document.getElementById(`tier-label-${g.id}`).textContent = sizeLabels[selectedSize];
+          document.getElementById(`tier-price-${g.id}`).textContent = formatCLP(g.prices[selectedSize]);
+        }
         const btn = document.querySelector(`.tier-btn[data-line="${g.id}"]`);
         if (btn) btn.dataset.selected = String(selectedLine === g.id);
       });
@@ -2016,8 +2142,11 @@
         if (filtered.length === 0) return;
         count += filtered.length;
 
-        const price = group.prices[selectedSize];
-        const printAllSizes = `12p ${formatCLP(group.prices['12p'])} · 15p ${formatCLP(group.prices['15p'])} · 20p ${formatCLP(group.prices['20p'])}`;
+        const allSizesText = `12p ${formatCLP(group.prices['12p'])} · 15p ${formatCLP(group.prices['15p'])} · 20p ${formatCLP(group.prices['20p'])}`;
+        const headerBadge = selectedSize === 'all'
+          ? `12p / 15p / 20p`
+          : `${sizeLabels[selectedSize]}: ${formatCLP(group.prices[selectedSize])}`;
+
         const box = document.createElement('div');
         box.className = 'card-fucsia group-box';
         box.innerHTML = `
@@ -2026,15 +2155,18 @@
               <h3 class="serif" style="color:var(--fucsia-dark);">${group.title}</h3>
               <p class="muted">${group.subtitle}</p>
             </div>
-            <span class="pill pill-fucsia-solid screen-only-price">${sizeLabels[selectedSize]}: ${formatCLP(price)}</span>
-            <span class="print-only-prices">${printAllSizes}</span>
+            <span class="pill pill-fucsia-solid screen-only-price">${headerBadge}</span>
+            <span class="print-only-prices">${allSizesText}</span>
           </div>
           <div>
             ${filtered.map(item => {
-              const itemKey = `${item.name} (${selectedSize})`;
-              const inCart = Boolean(cart[itemKey]);
+              const anyInCart = ['12p', '15p', '20p'].some(sz => Boolean(cart[`${item.name} (${sz})`]));
+              const rightControls = selectedSize === 'all'
+                ? renderMultiSizeControls(item.name, group.prices)
+                : `<span class="serif price-tag screen-only-price" style="color:var(--fucsia-dark);">${formatCLP(group.prices[selectedSize])}</span>
+                   ${renderSelectControl(`${item.name} (${selectedSize})`, group.prices[selectedSize], `+ Agregar (${selectedSize})`, 'fucsia')}`;
               return `
-                <div class="item-row ${inCart ? 'ic-fucsia' : ''} ${parsed.active ? 'search-hit' : ''}">
+                <div class="item-row ${anyInCart ? 'ic-fucsia' : ''} ${parsed.active ? 'search-hit' : ''}">
                   <div class="item-info">
                     <div class="item-title">
                       <span>${highlightText(item.name, parsed)}</span>
@@ -2044,8 +2176,7 @@
                     <p class="item-desc">${highlightText(item.desc, parsed)}</p>
                   </div>
                   <div class="item-right">
-                    <span class="serif price-tag screen-only-price" style="color:var(--fucsia-dark);">${formatCLP(price)}</span>
-                    ${renderSelectControl(itemKey, price, `+ Agregar (${selectedSize})`, 'fucsia')}
+                    ${rightControls}
                   </div>
                 </div>
               `;
