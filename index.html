@@ -114,6 +114,18 @@
     html.high-contrast .card,
     html.high-contrast .cat-card { border-width: 2px !important; }
 
+    /* Modo Texto Grande (A+ · comodidad visual mujeres 35-65 años) */
+    html.large-text body { font-size: 17px !important; line-height: 1.62; }
+    html.large-text .item-title { font-size: 17px !important; }
+    html.large-text .item-desc,
+    html.large-text .muted,
+    html.large-text .cover-copy { font-size: 15px !important; }
+    html.large-text .price-tag { font-size: 18px !important; }
+    html.large-text button,
+    html.large-text .btn-link { font-size: 14.5px; padding: 9px 14px; }
+    html.large-text h2 { font-size: 26px; }
+    html.large-text h3 { font-size: 19px; }
+
     * { box-sizing: border-box; }
     html {
       scroll-behavior: smooth;
@@ -127,11 +139,26 @@
       background-color: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 14.5px;
-      line-height: 1.5;
+      font-size: 15.5px;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
+    @media (min-width: 768px) {
+      body { font-size: 14.5px; line-height: 1.5; }
+    }
     .serif { font-family: Georgia, "Times New Roman", serif; }
+    .desktop-only { display: none !important; }
+    .desktop-only-block { display: none !important; }
+    .desktop-only-inline { display: none !important; }
+    .mobile-only { display: block; }
+    .mobile-only-inline { display: inline; }
+    @media (min-width: 768px) {
+      .desktop-only { display: flex !important; }
+      .desktop-only-block { display: block !important; }
+      .desktop-only-inline { display: inline !important; }
+      .mobile-only { display: none !important; }
+      .mobile-only-inline { display: none !important; }
+    }
 
     /* ==================== ANIMACIONES DEL GATO AZUL (#4) ==================== */
     @keyframes catBlink {
@@ -254,19 +281,19 @@
     .pilot-banner strong { color: var(--fucsia-dark); }
     .pilot-banner .cat-tag { color: var(--azul-dark); font-weight: 700; }
 
-    /* Header sticky ultra-compacto y calmo (#1) */
+    /* Header sticky ultra-limpio y minimalista (móvil: 1 sola línea; escritorio: barra calma) */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-wrap {
       max-width: 1050px;
       margin: 0 auto;
-      padding: 6px 12px;
+      padding: 7px 12px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -276,17 +303,37 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      min-height: 36px;
     }
+    .nav-left { display: flex; align-items: center; gap: 8px; }
     .nav-brand {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 13.5px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--ink);
       white-space: nowrap;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.015em;
+    }
+    .menu-trigger-btn {
+      font-size: 13px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: #FAF8F9;
+      color: var(--ink);
+      font-weight: 700;
+      min-height: 36px;
+    }
+    .menu-trigger-btn:hover { background: var(--fucsia-soft); border-color: var(--fucsia-border); color: var(--fucsia-dark); }
+    .icon-btn {
+      width: 36px; height: 36px; padding: 0; border-radius: 50%;
+      border: 1.5px solid var(--border-strong); background: #FAF8F9; color: var(--ink);
+    }
+    .icon-btn[aria-expanded="true"] {
+      background: var(--fucsia-soft); border-color: var(--fucsia); color: var(--fucsia-dark);
     }
     .nav-tabs {
-      display: flex;
+      display: none;
       flex-wrap: nowrap;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
@@ -295,12 +342,13 @@
       padding-bottom: 1px;
     }
     .nav-tabs::-webkit-scrollbar { display: none; }
-    @media (min-width: 760px) {
-      .nav-tabs { justify-content: center; }
+    @media (min-width: 768px) {
+      .nav-tabs { display: flex; justify-content: center; }
+      .nav-brand { font-size: 14.5px; }
     }
-    .nav-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .nav-tabs button {
-      font-size: 11.5px;
+      font-size: 12px;
       padding: 4px 10px;
       white-space: nowrap;
       border-width: 1px;
@@ -325,17 +373,217 @@
       color: #FFFFFF !important;
       border-color: var(--azul) !important;
     }
-    .nav-actions button {
-      font-size: 11.5px;
-      padding: 4px 9px;
-      border-width: 1px;
+    .nav-actions .btn-fucsia {
+      font-size: 12.5px;
+      padding: 6px 12px;
+      min-height: 36px;
     }
 
-    /* Buscador destacado fuera del header sticky para no invadir pantalla móvil */
+    /* Menú desplegable limpio (☰ Menú / Opciones) */
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 65; background: rgba(38, 35, 40, 0.42);
+      display: flex; justify-content: flex-start;
+    }
+    .drawer-panel {
+      width: min(330px, 88vw); height: 100%; background: #FFFFFF;
+      border-right: 1px solid var(--border); box-shadow: 8px 0 28px rgba(0,0,0,0.16);
+      padding: 18px 16px 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px;
+    }
+    .drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px;
+    }
+    .drawer-group-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--ink-muted); margin: 0 0 8px;
+    }
+    .drawer-nav-list { display: flex; flex-direction: column; gap: 6px; }
+    .drawer-nav-item {
+      width: 100%; justify-content: space-between; text-align: left;
+      border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 600;
+      border: 1px solid var(--border); background: #FCFBF9; color: var(--ink);
+    }
+    .drawer-nav-item:hover { background: var(--fucsia-soft); border-color: var(--fucsia-border); color: var(--fucsia-dark); }
+    .drawer-nav-item .sec-num {
+      font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: var(--soft); color: var(--ink-muted);
+    }
+    .drawer-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .drawer-tool-btn {
+      border-radius: 12px; padding: 10px 10px; font-size: 13px; min-height: 44px;
+      border: 1.5px solid var(--border-strong); background: #FFFFFF; color: var(--ink);
+    }
+    .drawer-tool-btn[data-active="true"] { background: var(--fucsia); color: #FFFFFF; border-color: var(--fucsia); }
+
+    /* Recomendación sutil solo móvil para versión computador */
+    .mobile-desktop-hint {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 14px;
+      background: var(--lavanda-soft);
+      border: 1px solid var(--lavanda-border);
+      font-size: 12.5px;
+      color: var(--lavanda-dark);
+      line-height: 1.45;
+      text-align: left;
+    }
+
+    /* Buscador desplegable (colapsado por defecto para vista limpia) */
     .search-section-wrap {
       display: flex;
       flex-direction: column;
       gap: 6px;
+    }
+    .search-section-wrap.search-collapsed { display: none; }
+
+    /* Indicador flotante de progreso por sección (ej: 2 de 7 · Tortas) */
+    .section-progress-pill {
+      position: fixed;
+      left: 12px;
+      bottom: 14px;
+      z-index: 44;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--fucsia-border);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(38, 35, 40, 0.12);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: bottom 0.2s ease, border-color 0.2s ease;
+    }
+    body.has-cart .section-progress-pill { bottom: 72px; }
+    .section-progress-pill .sp-count {
+      background: var(--fucsia);
+      color: #FFFFFF;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    /* Franja ⚡ Disponible Hoy — Retiro Inmediato */
+    .hoy-section {
+      background: linear-gradient(135deg, #FFF7FA 0%, #FFFFFF 55%, #EFF9F8 100%);
+      border: 2px solid var(--menta-border);
+      border-radius: 22px;
+      padding: 18px 16px;
+      box-shadow: 0 4px 16px rgba(62, 142, 140, 0.08);
+    }
+    .hoy-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .hoy-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 680px) {
+      .hoy-section { padding: 20px 22px; }
+      .hoy-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .hoy-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--menta-border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+    }
+    .hoy-card.in-cart { background: var(--menta-soft); border-color: var(--menta); }
+
+    /* Manito de El Gato Azul sosteniendo producto elegido (#6) */
+    @keyframes pawPinPop {
+      0% { transform: scale(0.6) rotate(-14deg); opacity: 0; }
+      70% { transform: scale(1.08) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .cat-hold-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px 2px 5px;
+      border-radius: 999px;
+      background: var(--azul-soft);
+      border: 1.5px solid var(--azul);
+      color: var(--azul-dark);
+      font-size: 11px;
+      font-weight: 700;
+      animation: pawPinPop 0.28s ease-out;
+      white-space: nowrap;
+    }
+
+    /* Carita de El Gato Azul asomándose tras 5 segundos en una sección (#6) */
+    .cat-peek-widget {
+      position: fixed;
+      right: 0;
+      bottom: 124px;
+      z-index: 43;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      transform: translateX(108%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      max-width: min(310px, 88vw);
+    }
+    .cat-peek-widget.peeking {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .cat-peek-bubble {
+      background: #FFFFFF;
+      border: 1.5px solid var(--azul);
+      border-radius: 16px 16px 4px 16px;
+      padding: 9px 12px;
+      box-shadow: 0 6px 18px rgba(49, 89, 124, 0.16);
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: var(--azul-dark);
+      position: relative;
+    }
+    .cat-peek-close {
+      position: absolute; top: -8px; left: -8px;
+      width: 22px; height: 22px; padding: 0; border-radius: 50%;
+      background: #FFFFFF; border: 1.5px solid var(--azul-border);
+      color: var(--azul-dark); font-size: 13px; line-height: 1;
+    }
+    .cat-peek-face {
+      width: 64px; height: 60px; flex-shrink: 0;
+      background: #EFF6FC;
+      border: 2px solid var(--azul);
+      border-right: none;
+      border-radius: 20px 0 0 20px;
+      padding: 4px 2px 4px 6px;
+      box-shadow: -4px 4px 14px rgba(49, 89, 124, 0.14);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Panel Admin Oculto (Stock Retiro Inmediato Hoy) */
+    .admin-card {
+      background: var(--surface); color: var(--ink); border: 2px solid var(--azul);
+      border-radius: 20px; max-width: 540px; width: 100%; max-height: 88vh;
+      overflow-y: auto; padding: 20px; box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+    }
+    .admin-toggle-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 10px; border-bottom: 1px solid var(--border); font-size: 13px;
+    }
+    .admin-toggle-row:last-child { border-bottom: none; }
+    .admin-switch {
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; min-width: 72px;
+    }
+    .admin-switch[data-on="true"] { background: var(--menta); color: #FFFFFF; border-color: var(--menta); }
+    .admin-switch[data-on="false"] { background: #F4F2F5; color: var(--ink-muted); border-color: var(--border-strong); }
+
+    /* Ocultar tarjetas de línea en móvil hasta abrir filtros avanzados */
+    @media (max-width: 767px) {
+      .mobile-lines-collapsed { display: none !important; }
     }
     .search-box-shell {
       background: linear-gradient(90deg, var(--fucsia-soft) 0%, #F7F2FA 50%, var(--azul-soft) 100%);
@@ -909,8 +1157,10 @@
     /* ==================== CONFIGURACIÓN EDITORIAL DE IMPRESIÓN PDF ==================== */
     @page { size: letter portrait; margin: 11mm 10mm 11mm 10mm; }
     @media print {
-      .no-print { display: none !important; }
+      .no-print, .cat-hold-pin, .cat-peek-widget, .section-progress-pill, .mobile-desktop-hint, .drawer-backdrop { display: none !important; }
       section.hidden { display: block !important; }
+      #hoy-section.hidden { display: none !important; }
+      .mobile-lines-collapsed { display: grid !important; }
       .cat-eyes-open, .cat-eyes-happy, .cat-paw-wash, .cat-ear-right,
       .logo-cherry-drop, .logo-frosting-bounce, .logo-sparkle,
       .cat-bye-paw, .float-heart-1, .float-heart-2, .float-heart-3 { animation: none !important; }
@@ -1016,32 +1266,41 @@
     </defs>
   </svg>
 
-  <div class="pilot-banner no-print">
+  <div class="pilot-banner no-print desktop-only-block">
     <strong>VERSIÓN PILOTO INTERNA · DULCERÍA CAROLIZ 2027</strong> &amp; <span class="cat-tag">El Gato Azul</span> — Borrador para revisión familiar (no indexado en buscadores)
   </div>
 
   <header class="no-print">
     <div class="nav-wrap">
       <div class="nav-top">
-        <span class="nav-brand">Dulcería Caroliz</span>
+        <div class="nav-left">
+          <button type="button" id="menu-open-btn" class="menu-trigger-btn" onclick="openNavDrawer()" aria-label="Abrir menú y opciones">
+            ☰ <span class="mobile-only-inline">Menú</span><span class="desktop-only-inline">Opciones</span>
+          </button>
+          <span class="nav-brand">Dulcería Caroliz</span>
+        </div>
         <div class="nav-actions">
-          <button type="button" id="contrast-btn" onclick="toggleContrast()" aria-pressed="false" title="Alternar alto contraste">Contraste</button>
-          <button type="button" onclick="window.print()" title="Guardar o imprimir PDF">PDF</button>
+          <button type="button" id="search-toggle-btn" class="icon-btn" onclick="toggleSearchDrawer()" aria-expanded="false" aria-label="Buscar productos" title="Buscar en el catálogo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
           <button type="button" class="btn-fucsia" onclick="scrollToCart()">Pedido (<span id="cart-count">0</span>)</button>
         </div>
       </div>
+      <!-- Pestañas calmas visibles solo en computador (>=768px); en móvil todo va limpio en ☰ Menú -->
       <nav class="nav-tabs" aria-label="Secciones del catálogo">
         <button type="button" class="tab-btn" data-tab="all" data-active="true">Todo</button>
-        <button type="button" class="tab-btn" data-tab="portada" data-active="false">Portada</button>
-        <button type="button" class="tab-btn" data-tab="tortas" data-active="false">Tortas</button>
-        <button type="button" class="tab-btn" data-tab="matrimonios" data-active="false">Matrimonios</button>
+        <button type="button" class="tab-btn" data-tab="portada" data-active="false">1 · Portada</button>
+        <button type="button" class="tab-btn" data-tab="tortas" data-active="false">2 · Tortas</button>
+        <button type="button" class="tab-btn" data-tab="matrimonios" data-active="false">3 · Matrimonios</button>
         <button type="button" class="tab-btn tab-gato" data-tab="gatoazul" data-active="false">
           <svg width="12" height="12" style="color:currentColor;"><use href="#paw-icon" /></svg>
-          El Gato Azul
+          4 · El Gato Azul
         </button>
-        <button type="button" class="tab-btn" data-tab="postres" data-active="false">Postres</button>
-        <button type="button" class="tab-btn" data-tab="helados" data-active="false">Helados</button>
-        <button type="button" class="tab-btn" data-tab="cocteleria" data-active="false">Coctelería</button>
+        <button type="button" class="tab-btn" data-tab="postres" data-active="false">5 · Postres</button>
+        <button type="button" class="tab-btn" data-tab="helados" data-active="false">6 · Helados</button>
+        <button type="button" class="tab-btn" data-tab="cocteleria" data-active="false">7 · Coctelería</button>
         <button type="button" class="tab-btn" data-tab="reservas" data-active="false">Cómo Pedir</button>
       </nav>
     </div>
@@ -1049,8 +1308,8 @@
 
   <main>
 
-    <!-- Buscador rápido (destacado al inicio, no invade la pantalla al hacer scroll) -->
-    <div class="search-section-wrap no-print">
+    <!-- Buscador rápido desplegable (colapsado al entrar para una vista inicial limpia y simple) -->
+    <div id="search-drawer" class="search-section-wrap search-collapsed no-print">
       <div class="search-box-shell">
         <div class="search-bar">
           <div class="search-icon-wrap" aria-hidden="true">
@@ -1084,11 +1343,11 @@
     </div>
 
     <!-- ==================== PÁGINA 1 PDF: PORTADA ==================== -->
-    <section data-section="portada" class="card cover">
+    <section data-section="portada" data-step="1" data-label="Portada" class="card cover">
       <div class="cover-bar"></div>
       <div class="cover-grid">
-        <!-- Logo Opción 1 Refinado (#6): Patitas de gato en los costados + Cupcake aesthetic boutique -->
-        <div class="logo-circle">
+        <!-- Logo Opción 1 Refinado (#6): 5 toques rápidos abren menú Admin oculto -->
+        <div class="logo-circle" id="secret-logo-trigger" onclick="handleLogoTap()" title="Dulcería Caroliz — Desde 2006">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="100%" height="100%" role="img" aria-label="Logo Dulcería Caroliz Desde 2006 creando dulzura">
             <defs>
               <path id="p-top-arc" d="M 62,160 A 98,98 0 1,1 258,160" />
@@ -1192,8 +1451,26 @@
               <strong>¡Conoce a El Gato Azul!</strong> En homenaje a un recuerdo querido de la abuela de Carolina, nuestro gatito acompaña este catálogo y firma la línea de <strong>New York Cookies, Alfajores y Barquillos Rellenos</strong>.
             </div>
           </div>
+
+          <!-- Recomendación amable solo en celular para ver experiencia completa en computador -->
+          <div class="mobile-desktop-hint mobile-only no-print">
+            💻 <strong>Tip:</strong> Estás en la versión móvil simplificada. Si deseas ver la <strong>experiencia visual completa</strong> y descargar el catálogo en PDF con más comodidad, te recomendamos abrirlo también en un computador.
+          </div>
         </div>
       </div>
+    </section>
+
+    <!-- ==================== ⚡ DISPONIBLE HOY — RETIRO INMEDIATO (ANTOJOS DEL DÍA) ==================== -->
+    <section id="hoy-section" data-section="hoy" data-step="1" data-label="Disponible Hoy" class="hoy-section hidden">
+      <div class="hoy-head">
+        <div>
+          <span class="pill pill-menta" style="margin-bottom:5px; font-weight:700;">⚡ Retiro Inmediato Hoy · Sin esperar 2 días</span>
+          <h2 class="serif" style="color:var(--menta-dark);">Disponible Hoy en Nuestro Taller</h2>
+          <p class="muted" style="margin-top:3px;">Preparados hoy para antojos inmediatos · Retiro en Sector Lomas de San Sebastián (stock limitado del día).</p>
+        </div>
+        <span id="hoy-admin-tag" class="pill pill-azul hidden no-print">Vista previa Admin</span>
+      </div>
+      <div id="hoy-grid" class="hoy-grid"></div>
     </section>
 
     <div class="paw-divider" aria-hidden="true">
@@ -1203,7 +1480,7 @@
     </div>
 
     <!-- ==================== PÁGINA 2 PDF: TORTAS (FUCSIA CAROLIZ) ==================== -->
-    <section data-section="tortas" class="print-break">
+    <section data-section="tortas" data-step="2" data-label="Tortas" class="print-break">
       <div class="card-fucsia size-bar">
         <div class="size-bar-top">
           <div>
@@ -1229,10 +1506,13 @@
             <button type="button" id="clear-line-btn" class="hidden" onclick="toggleLineFilter(null)">Ver las 3 líneas</button>
           </div>
           <div id="cake-filter-strip" class="active-filter-strip"></div>
+          <button type="button" id="mobile-lines-toggle" class="mobile-only btn-outline-fucsia" onclick="toggleMobileLines()" style="font-size:12.5px; padding:6px 14px;">
+            Filtrar por línea (Panqueque / Especiales / Clásicas) ▾
+          </button>
         </div>
 
-        <!-- 3 tarjetas filtrables por línea -->
-        <div class="grid-3">
+        <!-- 3 tarjetas filtrables por línea (siempre visibles en computador; desplegables en móvil) -->
+        <div id="cake-lines-grid" class="grid-3 mobile-lines-collapsed">
           <button type="button" class="tier-btn" data-line="panqueque" data-selected="false" onclick="toggleLineFilter('panqueque')">
             <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
               <span class="serif" style="font-size:15.5px; font-weight:700;">Línea Panqueque</span>
@@ -1278,7 +1558,7 @@
     </section>
 
     <!-- ==================== SECCIÓN ESPECIAL: TORTAS DE MATRIMONIO (MÍNIMO 15 DÍAS) ==================== -->
-    <section data-section="matrimonios" class="print-break">
+    <section data-section="matrimonios" data-step="3" data-label="Matrimonios" class="print-break">
       <div id="boda-card" class="boda-hero">
         <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px;">
           <div>
@@ -1332,7 +1612,7 @@
     </section>
 
     <!-- ==================== PÁGINA 3 PDF: EL GATO AZUL (AZUL SERENO) ==================== -->
-    <section data-section="gatoazul" class="print-break">
+    <section data-section="gatoazul" data-step="4" data-label="El Gato Azul" class="print-break">
       <div class="gato-hero">
         <div class="gato-hero-top">
           <div id="hero-cat-slot" class="gato-avatar"></div>
@@ -1359,7 +1639,7 @@
     </section>
 
     <!-- ==================== PÁGINA 4 PDF: POSTRES (CIRUELA SUAVE) ==================== -->
-    <section data-section="postres" class="print-break">
+    <section data-section="postres" data-step="5" data-label="Postres" class="print-break">
       <div class="sec-head sec-head-ciruela">
         <div>
           <p class="eyebrow eyebrow-ciruela">Para Probar y Compartir · Línea Postres 2027</p>
@@ -1373,7 +1653,7 @@
     </section>
 
     <!-- ==================== HELADOS ARTESANALES (MENTA FRESCA · 300ML Y 500ML) ==================== -->
-    <section data-section="helados" class="print-break">
+    <section data-section="helados" data-step="6" data-label="Helados" class="print-break">
       <div class="helados-hero">
         <div>
           <p class="eyebrow eyebrow-menta" style="margin-bottom:4px;">Línea Heladería de Taller · 100% Naturales</p>
@@ -1390,7 +1670,7 @@
     </section>
 
     <!-- ==================== PÁGINA 5 PDF: COCTELERÍA (MIEL DORADA) ==================== -->
-    <section data-section="cocteleria" class="print-break">
+    <section data-section="cocteleria" data-step="7" data-label="Coctelería y Pedidos" class="print-break">
       <div class="sec-head sec-head-miel">
         <div>
           <p class="eyebrow eyebrow-miel">Para Celebraciones y Eventos · Precios 2027</p>
@@ -1402,7 +1682,7 @@
     </section>
 
     <!-- ==================== PÁGINA FINAL PDF: CÓMO RESERVAR (LAVANDA PIZARRA) ==================== -->
-    <section data-section="reservas" class="print-break">
+    <section data-section="reservas" data-step="7" data-label="Coctelería y Pedidos" class="print-break">
       <div class="sec-head sec-head-lavanda">
         <div>
           <p class="eyebrow eyebrow-lavanda">Información Clara para tu Pedido</p>
@@ -1467,6 +1747,7 @@
         Presiona <strong>"+ Agregar"</strong> en cualquier torta (12, 15 o 20 personas), producto de <strong>El Gato Azul</strong>, postre, helado artesanal o bandeja de coctelería para preparar tu mensaje directo a WhatsApp.
       </div>
       <div id="cart-filled" class="hidden">
+        <div id="cart-lane-notice" class="hidden" style="margin-bottom:10px; padding:9px 12px; border-radius:12px; font-size:12.5px; font-weight:600;"></div>
         <ul id="cart-list" class="cart-list"></ul>
 
         <!-- Datos obligatorios + Calendario de Reserva + Bloque horario 15h / 18h -->
@@ -1567,6 +1848,112 @@
     </footer>
 
   </main>
+
+  <!-- Indicador flotante de sección (1 de 7 ... 7 de 7) -->
+  <button type="button" id="section-progress-pill" class="section-progress-pill no-print" onclick="openNavDrawer()" aria-label="Ver secciones del catálogo">
+    <span id="sp-count" class="sp-count">1 de 7</span>
+    <span id="sp-label">Portada</span>
+    <span style="opacity:0.65;">▾</span>
+  </button>
+
+  <!-- El Gato Azul asomándose tras 5 segundos en una sección -->
+  <div id="cat-peek-widget" class="cat-peek-widget no-print" role="status" aria-live="polite">
+    <div class="cat-peek-bubble">
+      <button type="button" class="cat-peek-close" onclick="dismissCatPeek()" aria-label="Ocultar gatito">×</button>
+      <div id="cat-peek-text">¡Miau! Toca cualquier torta o postre para armar tu pedido 🐾</div>
+    </div>
+    <div id="cat-peek-face" class="cat-peek-face" onclick="dismissCatPeek()" title="El Gato Azul"></div>
+  </div>
+
+  <!-- Menú desplegable limpio (☰ Menú / Opciones) -->
+  <div id="nav-drawer-backdrop" class="drawer-backdrop hidden no-print" onclick="if(event.target===this) closeNavDrawer()">
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menú y opciones del catálogo">
+      <div class="drawer-head">
+        <div>
+          <div class="serif" style="font-size:17px; font-weight:700; color:var(--fucsia-dark);">Dulcería Caroliz</div>
+          <div class="muted" style="font-size:11.5px;">Navegación rápida · Catálogo 2027</div>
+        </div>
+        <button type="button" onclick="closeNavDrawer()" aria-label="Cerrar menú" style="padding:5px 10px;">✕</button>
+      </div>
+
+      <div>
+        <p class="drawer-group-title">Ir a sección (1 a 7)</p>
+        <div class="drawer-nav-list">
+          <button type="button" class="drawer-nav-item" onclick="jumpToSection('all', 'portada')"><span>Ver catálogo completo</span><span class="sec-num">Todo</span></button>
+          <button type="button" class="drawer-nav-item" onclick="jumpToSection('all', 'portada')"><span>Portada y Disponible Hoy</span><span class="sec-num">1 de 7</span></button>
+          <button type="button" class="drawer-nav-item" onclick="jumpToSection('all', 'tortas')"><span>Tortas Artesanales</span><span class="sec-num">2 de 7</span></button>
+          <button type="button" class="drawer-nav-item" onclick="jumpToSection('all', 'matrimonios')"><span>Tortas de Matrimonio</span><span class="sec-num">3 de 7</span></button>
+          <button type="button" class="drawer-nav-item" onclick="jumpToSection('all', 'gatoazul')"><span>🐾 El Gato Azul</span><span class="sec-num">4 de 7</span></button>
+          <button type="button" class="drawer-nav-item" onclick="jumpToSection('all', 'postres')"><span>Postres en Pote</span><span class="sec-num">5 de 7</span></button>
+          <button type="button" class="drawer-nav-item" onclick="jumpToSection('all', 'helados')"><span>Helados Artesanales</span><span class="sec-num">6 de 7</span></button>
+          <button type="button" class="drawer-nav-item" onclick="jumpToSection('all', 'cocteleria')"><span>Coctelería y Cómo Pedir</span><span class="sec-num">7 de 7</span></button>
+        </div>
+      </div>
+
+      <div>
+        <p class="drawer-group-title">Comodidad visual</p>
+        <div class="drawer-tools">
+          <button type="button" id="large-text-btn" class="drawer-tool-btn" data-active="false" onclick="toggleLargeText()">A+ Texto Grande</button>
+          <button type="button" id="contrast-btn" class="drawer-tool-btn" data-active="false" aria-pressed="false" onclick="toggleContrast()">Alto Contraste</button>
+        </div>
+      </div>
+
+      <div>
+        <p class="drawer-group-title">Acciones útiles</p>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button type="button" class="drawer-tool-btn" onclick="closeNavDrawer(); toggleSearchDrawer(true);" style="width:100%;">🔍 Buscar un sabor o producto</button>
+          <button type="button" class="drawer-tool-btn" onclick="closeNavDrawer(); window.print();" style="width:100%;">📄 Guardar / Imprimir PDF</button>
+          <a id="share-wa-btn" href="#" target="_blank" rel="noopener" class="btn-link btn-fucsia btn-rect" style="width:100%;">Compartir catálogo por WhatsApp</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal Admin Oculto (Stock Retiro Inmediato Hoy · PIN 2006) -->
+  <div id="admin-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title" onclick="if(event.target===this) closeAdminModal()">
+    <div class="admin-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <div>
+          <p class="eyebrow eyebrow-azul" style="margin-bottom:2px;">Solo Administración · Dulcería Caroliz</p>
+          <h3 id="admin-modal-title" class="serif" style="font-size:19px; color:var(--azul-dark);">Gestión de Retiro Inmediato Hoy</h3>
+        </div>
+        <button type="button" onclick="closeAdminModal()" aria-label="Cerrar panel admin" style="padding:5px 10px;">✕</button>
+      </div>
+
+      <!-- Paso 1: PIN de acceso -->
+      <div id="admin-pin-screen">
+        <p class="muted" style="margin-bottom:10px;">Ingresa el PIN del taller para activar o desactivar las ofertas de retiro inmediato del día.</p>
+        <div style="display:flex; gap:8px;">
+          <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="6" class="field-input" placeholder="PIN (4 dígitos)" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+          <button type="button" class="btn-fucsia btn-rect" onclick="unlockAdmin()">Entrar</button>
+        </div>
+        <div id="admin-pin-error" class="form-error hidden">PIN incorrecto. Intenta nuevamente.</div>
+      </div>
+
+      <!-- Paso 2: Controles de Stock del Día -->
+      <div id="admin-controls-screen" class="hidden">
+        <div id="admin-sync-status" style="padding:9px 12px; border-radius:12px; background:var(--azul-soft); border:1px solid var(--azul-border); font-size:12.5px; color:var(--azul-dark); margin-bottom:12px;"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <a href="https://docs.google.com/spreadsheets/d/1MYj2d1AmKDkElLBRRMI7JfljUGi0DrmVz4tZXbGvFD8/edit" target="_blank" rel="noopener" class="btn-link btn-fucsia btn-rect" style="flex:1;">
+            Abrir hoja Stock_Hoy (para todos los clientes) →
+          </a>
+          <button type="button" class="btn-outline-azul btn-rect" onclick="resetAdminLocalOverride()">Leer desde Google Sheets</button>
+        </div>
+
+        <p class="muted" style="margin-bottom:8px;">
+          <strong>Vista previa instantánea en este dispositivo:</strong> activa o desactiva productos abajo para probar cómo se ve la franja <em>Disponible Hoy</em> (para que todos los clientes lo vean en sus teléfonos, cambia <strong>SI / NO</strong> en la hoja <em>Stock_Hoy</em>).
+        </p>
+
+        <div id="admin-items-list" style="border:1px solid var(--border); border-radius:12px; max-height:290px; overflow-y:auto;"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-outline-fucsia" onclick="setAllAdminPreview(false)">Apagar todos</button>
+          <button type="button" class="btn-fucsia" onclick="closeAdminModal()">Listo, ver catálogo</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast feedback + Ir Arriba + Barra Flotante -->
   <div id="toast-pill" class="toast-pill no-print" role="status" aria-live="polite"></div>
@@ -1709,6 +2096,12 @@
     document.getElementById('hero-cat-slot').innerHTML = createCatSVG(96, 90, true);
     document.getElementById('footer-cat-slot').innerHTML = createCatSVG(38, 35, false);
     document.getElementById('sent-cat-stage').innerHTML = createCatGoodbyeSVG();
+    document.getElementById('cat-peek-face').innerHTML = createCatSVG(54, 50, false);
+    (function initShareWA() {
+      const shareText = '¡Mira el Catálogo 2027 de Dulcería Caroliz & El Gato Azul! Tortas artesanales, postres, helados y cookies hechos a mano en Concepción (retiro Lomas de San Sebastián): https://dulceriacaroliz.github.io/catalogo-piloto/';
+      const el = document.getElementById('share-wa-btn');
+      if (el) el.href = 'https://wa.me/?text=' + encodeURIComponent(shareText);
+    })();
 
     // Configurar fechas mínimas de calendarios (Pedidos normales: +2 días · Matrimonios: +15 días)
     function getOffsetISODate(daysAhead) {
@@ -1926,7 +2319,371 @@
     let selectedIceSize = '300ml';
     let searchQuery = '';
     let toastTimer = null;
+    let currentSectionStep = 1;
+    let currentSectionLabel = 'Portada';
+    let catPeekTimer = null;
+    let catPeekDismissed = false;
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    let adminUnlocked = false;
     const cart = {};
+
+    // Stock Retiro Inmediato Hoy (conectado a Google Sheets DC_Stock_Retiro_Inmediato_Hoy · pestaña Stock_Hoy)
+    const STOCK_HOY_SHEET_ID = '1MYj2d1AmKDkElLBRRMI7JfljUGi0DrmVz4tZXbGvFD8';
+    const STOCK_HOY_CSV_URL = `https://docs.google.com/spreadsheets/d/${STOCK_HOY_SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Stock_Hoy`;
+    const ADMIN_PIN = '2006';
+    const DEFAULT_TODAY_CATALOG = [
+      { id: 'P01', cat: 'Postres', name: 'Cheesecake de Maracuyá', format: 'Pote individual', price: 5200, active: true, note: 'Listo frío en taller' },
+      { id: 'P02', cat: 'Postres', name: 'Chocotorta Artesanal', format: 'Pote individual', price: 5200, active: false, note: 'Con manjar de primera calidad' },
+      { id: 'P03', cat: 'Postres', name: 'Suspiro Limeño', format: 'Pote individual', price: 5200, active: false, note: 'Merengue suave artesanal' },
+      { id: 'P04', cat: 'Postres', name: 'Caja Degustación de Postres', format: '4 porciones', price: 18900, active: false, note: 'Solo postres · sin tortas' },
+      { id: 'H01', cat: 'Helados', name: 'Helado Artesanal de Manjar', format: 'Vaso 300 ml', price: 4000, active: false, note: 'Cremoso natural' },
+      { id: 'H02', cat: 'Helados', name: 'Helado Artesanal de Frambuesa Natural', format: 'Vaso 300 ml', price: 4000, active: true, note: 'Fruta real sin colorantes' },
+      { id: 'H03', cat: 'Helados', name: 'Helado Artesanal de Chocolate Semiamargo', format: 'Vaso 300 ml', price: 4000, active: false, note: 'Cacao real' },
+      { id: 'H04', cat: 'Helados', name: 'Helado Artesanal de Lúcuma Manjar', format: 'Vaso 300 ml', price: 4000, active: false, note: 'Clásico chileno' },
+      { id: 'H05', cat: 'Helados', name: 'Helado Artesanal de Vainilla Natural', format: 'Vaso 300 ml', price: 4000, active: false, note: 'Aromático artesanal' },
+      { id: 'H06', cat: 'Helados', name: 'Helado Artesanal de Maracuyá Crema', format: 'Vaso 300 ml', price: 4000, active: false, note: 'Pulpa natural' },
+      { id: 'H07', cat: 'Helados', name: 'Helado Artesanal de Manjar', format: 'Pote 500 ml', price: 6500, active: false, note: 'Envase térmico' },
+      { id: 'H08', cat: 'Helados', name: 'Helado Artesanal de Frambuesa Natural', format: 'Pote 500 ml', price: 6500, active: false, note: 'Envase térmico' },
+      { id: 'H09', cat: 'Helados', name: 'Helado Artesanal de Chocolate Semiamargo', format: 'Pote 500 ml', price: 6500, active: false, note: 'Envase térmico' },
+      { id: 'G01', cat: 'El Gato Azul', name: 'NY Cookie Centro de Manjar', format: 'Caja x4', price: 11900, active: true, note: 'Recién horneadas' },
+      { id: 'G02', cat: 'El Gato Azul', name: 'NY Cookie Clásica Chocolate Semiamargo', format: 'Caja x4', price: 11900, active: false, note: 'Centro fundente' },
+      { id: 'G03', cat: 'El Gato Azul', name: 'Alfajores Mendocinos de Chocolate', format: 'Caja x6', price: 9900, active: false, note: 'Abundante manjar' },
+      { id: 'G04', cat: 'El Gato Azul', name: 'Barquillos Rellenos de Manjar', format: 'Caja x6', price: 8500, active: false, note: 'Crujientes del día' }
+    ];
+    let todayItems = DEFAULT_TODAY_CATALOG.map(i => ({ ...i }));
+    let todaySource = 'pilot'; // 'sheets' | 'local' | 'pilot'
+
+    // Manito de El Gato Azul sosteniendo cada producto seleccionado (#6)
+    function renderCatHoldPin(isSelected) {
+      if (!isSelected) return '';
+      return `
+        <span class="cat-hold-pin no-print" title="Sostenido por El Gato Azul en tu pedido">
+          <svg width="14" height="14" style="color:var(--azul); flex-shrink:0;"><use href="#paw-icon" /></svg>
+          Elegido
+        </span>
+      `;
+    }
+
+    // ==================== MENÚ DESPLEGABLE, BUSCADOR Y TEXTO GRANDE (A+) ====================
+    function openNavDrawer() {
+      document.getElementById('nav-drawer-backdrop').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeNavDrawer() {
+      document.getElementById('nav-drawer-backdrop').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    function jumpToSection(tabMode, sectionName) {
+      closeNavDrawer();
+      if (searchQuery.trim()) {
+        searchQuery = '';
+        document.getElementById('smart-search').value = '';
+      }
+      activeTab = tabMode || 'all';
+      document.querySelectorAll('.tab-btn').forEach(b => b.dataset.active = String(b.dataset.tab === activeTab));
+      renderAll();
+      setTimeout(() => {
+        const target = document.querySelector(`section[data-section="${sectionName}"]`);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const st = Number(target.dataset.step || 1);
+          const lb = target.dataset.label || 'Portada';
+          setSectionProgress(st, lb);
+        }
+      }, 60);
+    }
+    function toggleSearchDrawer(forceOpen) {
+      const drawer = document.getElementById('search-drawer');
+      const btn = document.getElementById('search-toggle-btn');
+      const willOpen = (typeof forceOpen === 'boolean') ? forceOpen : drawer.classList.contains('search-collapsed');
+      drawer.classList.toggle('search-collapsed', !willOpen);
+      if (btn) btn.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) {
+        drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        setTimeout(() => { const inp = document.getElementById('smart-search'); if (inp) inp.focus(); }, 180);
+      }
+    }
+    function toggleMobileLines() {
+      const grid = document.getElementById('cake-lines-grid');
+      const btn = document.getElementById('mobile-lines-toggle');
+      const isCollapsed = grid.classList.toggle('mobile-lines-collapsed');
+      btn.textContent = isCollapsed
+        ? 'Filtrar por línea (Panqueque / Especiales / Clásicas) ▾'
+        : 'Ocultar filtro por línea ▴';
+    }
+    function toggleLargeText() {
+      const isLarge = document.documentElement.classList.toggle('large-text');
+      const btn = document.getElementById('large-text-btn');
+      if (btn) {
+        btn.dataset.active = String(isLarge);
+        btn.textContent = isLarge ? 'A+ Texto Grande ✓' : 'A+ Texto Grande';
+      }
+      try { localStorage.setItem('dc_large_text', isLarge ? '1' : '0'); } catch (_) {}
+      showToast(isLarge ? '✓ Texto grande activado' : 'Tamaño de texto normal');
+    }
+    (function initLargeText() {
+      try { if (localStorage.getItem('dc_large_text') === '1') toggleLargeText(); } catch (_) {}
+    })();
+
+    // ==================== INDICADOR X DE 7 + EL GATO AZUL ASOMÁNDOSE A LOS 5s ====================
+    const CAT_PEEK_MESSAGES = {
+      1: '¡Miau! Revisa arriba lo que tenemos listo para retirar <strong>HOY</strong> sin esperar 2 días 🐾',
+      2: 'Tip del Gato Azul: puedes sumar tortas de <strong>12p, 15p y 20p</strong> en un mismo pedido 🎂',
+      3: '¿Celebran matrimonio? Reserva tu torta a medida con <strong>15 días de anticipación</strong> 💐',
+      4: '¡Aquí horneo yo! Prueba las <strong>New York Cookies</strong> con corazón de manjar 🍪',
+      5: '¿Quieres probar varios sabores? La <strong>Caja Degustación</strong> trae 4 postres distintos 🥄',
+      6: '¡Para el antojo! Helados 100% naturales en <strong>Vaso 300 ml</strong> y <strong>Pote 500 ml</strong> 🍨',
+      7: 'Recuerda: retiro en <strong>Lomas de San Sebastián</strong> (bloque 15:00 o 18:00 hrs) 🐾'
+    };
+    function setSectionProgress(step, label) {
+      const changed = (step !== currentSectionStep);
+      currentSectionStep = step;
+      currentSectionLabel = label;
+      const cEl = document.getElementById('sp-count');
+      const lEl = document.getElementById('sp-label');
+      if (cEl) cEl.textContent = `${step} de 7`;
+      if (lEl) lEl.textContent = label;
+      if (changed) resetCatPeekTimer();
+    }
+    function hideCatPeek() {
+      const w = document.getElementById('cat-peek-widget');
+      if (w) w.classList.remove('peeking');
+    }
+    function dismissCatPeek() {
+      catPeekDismissed = true;
+      clearTimeout(catPeekTimer);
+      hideCatPeek();
+    }
+    function resetCatPeekTimer() {
+      clearTimeout(catPeekTimer);
+      hideCatPeek();
+      if (catPeekDismissed) return;
+      catPeekTimer = setTimeout(() => {
+        if (catPeekDismissed) return;
+        const txt = document.getElementById('cat-peek-text');
+        const w = document.getElementById('cat-peek-widget');
+        if (txt) txt.innerHTML = CAT_PEEK_MESSAGES[currentSectionStep] || CAT_PEEK_MESSAGES[1];
+        if (w) w.classList.add('peeking');
+      }, 5000);
+    }
+    (function initSectionObserver() {
+      const sections = Array.from(document.querySelectorAll('section[data-step]'));
+      if ('IntersectionObserver' in window && sections.length > 0) {
+        const io = new IntersectionObserver((entries) => {
+          let best = null;
+          entries.forEach(en => {
+            if (en.isIntersecting && (!best || en.intersectionRatio > best.intersectionRatio)) best = en;
+          });
+          if (best) {
+            const st = Number(best.target.dataset.step || 1);
+            const lb = best.target.dataset.label || 'Portada';
+            setSectionProgress(st, lb);
+          }
+        }, { threshold: [0.18, 0.45], rootMargin: '-12% 0px -45% 0px' });
+        sections.forEach(s => io.observe(s));
+      }
+      window.addEventListener('scroll', () => { resetCatPeekTimer(); }, { passive: true });
+      resetCatPeekTimer();
+    })();
+
+    // ==================== STOCK RETIRO INMEDIATO HOY + ADMIN OCULTO (PIN 2006) ====================
+    function parseCsvLine(line) {
+      const out = [];
+      let cur = '', inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQ = !inQ;
+        } else if (ch === ',' && !inQ) {
+          out.push(cur.trim()); cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+    async function loadTodayStock() {
+      // 1) Si existe vista previa Admin local en este dispositivo, respetarla
+      try {
+        const saved = localStorage.getItem('dc_admin_today_ids');
+        if (saved !== null) {
+          const activeSet = new Set(JSON.parse(saved));
+          todayItems = DEFAULT_TODAY_CATALOG.map(it => ({ ...it, active: activeSet.has(it.id) }));
+          todaySource = 'local';
+          renderAll();
+          return;
+        }
+      } catch (_) {}
+
+      // 2) Intentar lectura en vivo desde Google Sheets (Stock_Hoy)
+      try {
+        const resp = await fetch(STOCK_HOY_CSV_URL, { cache: 'no-store' });
+        if (resp.ok) {
+          const text = await resp.text();
+          if (text && text.includes('DISPONIBLE_HOY') && !text.trim().startsWith('<')) {
+            const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+            const parsedRows = [];
+            for (let i = 1; i < lines.length; i++) {
+              const cols = parseCsvLine(lines[i]);
+              if (cols.length < 6 || !cols[2]) continue;
+              const rawPrice = Number(String(cols[4] || '0').replace(/[^\d]/g, '')) || 0;
+              const flag = normalizeText(cols[5]);
+              parsedRows.push({
+                id: cols[0] || ('S' + i),
+                cat: cols[1] || 'Taller Hoy',
+                name: cols[2],
+                format: cols[3] || '',
+                price: rawPrice,
+                active: flag === 'si' || flag === 'yes' || flag === 'true' || flag === '1',
+                note: cols[6] || 'Retiro hoy'
+              });
+            }
+            if (parsedRows.length > 0) {
+              todayItems = parsedRows;
+              todaySource = 'sheets';
+              renderAll();
+              return;
+            }
+          }
+        }
+      } catch (_) {}
+      // 3) Fallback piloto limpio mientras se habilita enlace público de Stock_Hoy
+      todaySource = 'pilot';
+      renderAll();
+    }
+
+    function renderHoySection(parsed) {
+      const sec = document.getElementById('hoy-section');
+      const grid = document.getElementById('hoy-grid');
+      const adminTag = document.getElementById('hoy-admin-tag');
+      if (!sec || !grid) return 0;
+
+      const activeList = todayItems.filter(it => it.active && matchesSearch(`hoy inmediato ${it.cat} ${it.name} ${it.format} ${it.note}`, parsed));
+      if (adminTag) adminTag.classList.toggle('hidden', todaySource !== 'local');
+
+      if (activeList.length === 0 || (activeTab !== 'all' && activeTab !== 'portada' && !parsed.active)) {
+        sec.classList.add('hidden');
+        return 0;
+      }
+      sec.classList.remove('hidden');
+      grid.innerHTML = activeList.map(it => {
+        const key = `[RETIRO HOY] ${it.name} (${it.format})`;
+        const inCart = Boolean(cart[key]);
+        return `
+          <div class="hoy-card ${inCart ? 'in-cart' : ''}">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:5px; flex-wrap:wrap;">
+                <span class="pill pill-menta">${escapeHtml(it.cat)} · ${escapeHtml(it.format)}</span>
+                ${renderCatHoldPin(inCart)}
+              </div>
+              <div class="serif" style="font-size:15.5px; font-weight:700; color:var(--ink);">${highlightText(it.name, parsed)}</div>
+              <p class="muted" style="margin-top:3px;">${escapeHtml(it.note)}</p>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:4px;">
+              <span class="serif price-tag" style="color:var(--menta-dark);">${formatCLP(it.price)}</span>
+              ${renderSelectControl(key, it.price, '+ Retirar hoy', 'menta', true)}
+            </div>
+          </div>
+        `;
+      }).join('');
+      return activeList.length;
+    }
+
+    function handleLogoTap() {
+      logoTapCount += 1;
+      clearTimeout(logoTapTimer);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        openAdminModal();
+        return;
+      }
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 2800);
+    }
+    function openAdminModal() {
+      document.getElementById('admin-modal').classList.remove('hidden');
+      document.getElementById('admin-pin-error').classList.add('hidden');
+      if (adminUnlocked) {
+        document.getElementById('admin-pin-screen').classList.add('hidden');
+        document.getElementById('admin-controls-screen').classList.remove('hidden');
+        renderAdminPanel();
+      } else {
+        document.getElementById('admin-pin-screen').classList.remove('hidden');
+        document.getElementById('admin-controls-screen').classList.add('hidden');
+        const inp = document.getElementById('admin-pin-input');
+        inp.value = '';
+        setTimeout(() => inp.focus(), 80);
+      }
+    }
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    }
+    function unlockAdmin() {
+      const val = document.getElementById('admin-pin-input').value.trim();
+      if (val !== ADMIN_PIN) {
+        document.getElementById('admin-pin-error').classList.remove('hidden');
+        return;
+      }
+      adminUnlocked = true;
+      document.getElementById('admin-pin-screen').classList.add('hidden');
+      document.getElementById('admin-controls-screen').classList.remove('hidden');
+      renderAdminPanel();
+    }
+    function renderAdminPanel() {
+      const statusEl = document.getElementById('admin-sync-status');
+      const listEl = document.getElementById('admin-items-list');
+      if (todaySource === 'sheets') {
+        statusEl.innerHTML = '<strong>🟢 Conectado en vivo a Google Sheets (Stock_Hoy):</strong> lo que cambies en la planilla aparece en todos los teléfonos.';
+      } else if (todaySource === 'local') {
+        statusEl.innerHTML = '<strong>🔵 Vista previa local activa:</strong> estás probando cambios en este equipo. Para publicar a todos los clientes, actualiza <em>Stock_Hoy</em> en Google Sheets.';
+      } else {
+        statusEl.innerHTML = '<strong>🟡 Modo piloto local:</strong> abre la hoja <em>Stock_Hoy</em> en Google Drive y activa <em>Compartir → Cualquier persona con el enlace (Lector)</em> para sincronizar en vivo a todos los celulares.';
+      }
+      listEl.innerHTML = todayItems.map(it => `
+        <div class="admin-toggle-row">
+          <div>
+            <strong>${escapeHtml(it.name)}</strong> <span class="muted">(${escapeHtml(it.format)} · ${formatCLP(it.price)})</span>
+            <div class="muted" style="font-size:11.5px;">${escapeHtml(it.cat)}</div>
+          </div>
+          <button type="button" class="admin-switch" data-on="${it.active}" onclick="toggleAdminItem('${escapeQuotes(it.id)}')">
+            ${it.active ? 'SI · Hoy' : 'NO'}
+          </button>
+        </div>
+      `).join('');
+    }
+    function saveAdminLocalOverride() {
+      const activeIds = todayItems.filter(i => i.active).map(i => i.id);
+      try { localStorage.setItem('dc_admin_today_ids', JSON.stringify(activeIds)); } catch (_) {}
+      todaySource = 'local';
+      renderAdminPanel();
+      renderAll();
+    }
+    function toggleAdminItem(id) {
+      const found = todayItems.find(i => i.id === id);
+      if (!found) return;
+      found.active = !found.active;
+      saveAdminLocalOverride();
+    }
+    function setAllAdminPreview(state) {
+      todayItems.forEach(i => { i.active = state; });
+      saveAdminLocalOverride();
+    }
+    function resetAdminLocalOverride() {
+      try { localStorage.removeItem('dc_admin_today_ids'); } catch (_) {}
+      todayItems = DEFAULT_TODAY_CATALOG.map(i => ({ ...i }));
+      loadTodayStock().then(() => {
+        renderAdminPanel();
+        showToast('✓ Sincronizado con Stock_Hoy');
+      });
+    }
+    (function checkAdminUrlParam() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('admin') === '1') setTimeout(openAdminModal, 350);
+      } catch (_) {}
+    })();
 
     function formatCLP(n) { return '$' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
     function normalizeText(str) { return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
@@ -1985,20 +2742,21 @@
     }
 
     // Selector con tema por categoría (fucsia | azul | ciruela | menta | miel)
-    function renderSelectControl(itemKey, price, label, theme) {
+    function renderSelectControl(itemKey, price, label, theme, isImmediate) {
       const qty = cart[itemKey] ? cart[itemKey].qty : 0;
       const safeKey = escapeQuotes(itemKey);
       const t = theme || 'fucsia';
+      const immFlag = isImmediate ? 'true' : 'false';
       if (qty > 0) {
         return `
           <div class="qty-control qty-${t} no-print">
             <button type="button" class="qty-btn" onclick="removeItem('${safeKey}')" aria-label="Quitar uno">−</button>
             <span class="qty-num">${qty}</span>
-            <button type="button" class="qty-btn" onclick="addItem('${safeKey}', ${price})" aria-label="Agregar uno más">+</button>
+            <button type="button" class="qty-btn" onclick="addItem('${safeKey}', ${price}, ${immFlag})" aria-label="Agregar uno más">+</button>
           </div>
         `;
       }
-      return `<button type="button" class="btn-outline-${t} no-print" onclick="addItem('${safeKey}', ${price})">${label || '+ Agregar'}</button>`;
+      return `<button type="button" class="btn-outline-${t} no-print" onclick="addItem('${safeKey}', ${price}, ${immFlag})">${label || '+ Agregar'}</button>`;
     }
 
     // Alto Contraste
@@ -2006,9 +2764,11 @@
       const root = document.documentElement;
       const isHC = root.classList.toggle('high-contrast');
       const btn = document.getElementById('contrast-btn');
-      btn.dataset.active = String(isHC);
-      btn.setAttribute('aria-pressed', String(isHC));
-      btn.textContent = isHC ? 'Normal' : 'Contraste';
+      if (btn) {
+        btn.dataset.active = String(isHC);
+        btn.setAttribute('aria-pressed', String(isHC));
+        btn.textContent = isHC ? 'Alto Contraste ✓' : 'Alto Contraste';
+      }
       try { localStorage.setItem('dc_high_contrast', isHC ? '1' : '0'); } catch (_) {}
     }
     (function () {
@@ -2033,6 +2793,7 @@
     // ==================== RENDER ====================
     function renderAll() {
       const parsed = parseSearch(searchQuery);
+      const cHoy = renderHoySection(parsed);
       const c1 = renderCakes(parsed);
       const cBoda = renderMatrimoniosMatch(parsed);
       const c2 = renderGatoAzul(parsed);
@@ -2040,17 +2801,20 @@
       const c4 = renderHelados(parsed);
       const c5 = renderCocteleria(parsed);
 
-      const totalFound = c1 + cBoda + c2 + c3 + c4 + c5;
+      const totalFound = cHoy + c1 + cBoda + c2 + c3 + c4 + c5;
       const statusEl = document.getElementById('search-status');
       const clearBtn = document.getElementById('clear-search-btn');
 
       if (searchQuery.trim().length > 0) {
+        const sd = document.getElementById('search-drawer');
+        if (sd) sd.classList.remove('search-collapsed');
         clearBtn.classList.remove('hidden');
         statusEl.classList.remove('hidden');
         statusEl.innerHTML = totalFound > 0
           ? `<span><strong>${totalFound} resultado(s)</strong> destacados por tu selección inicial “${escapeHtml(searchQuery.trim())}”.</span>`
           : `<span>No encontramos coincidencias exactas para “${escapeHtml(searchQuery.trim())}”. Prueba con <em>galleta, cookies, alfajor, matrimonio, chocolate, helado</em> o <em>salado</em>.</span>`;
         toggleSection('portada', false);
+        toggleSection('hoy', cHoy > 0);
         toggleSection('tortas', c1 > 0);
         toggleSection('matrimonios', cBoda > 0);
         toggleSection('gatoazul', c2 > 0);
@@ -2062,6 +2826,7 @@
         clearBtn.classList.add('hidden');
         statusEl.classList.add('hidden');
         applyTabVisibility();
+        renderHoySection(parsed);
       }
     }
 
@@ -2094,6 +2859,7 @@
 
     function applyTabVisibility() {
       document.querySelectorAll('section[data-section]').forEach(sec => {
+        if (sec.dataset.section === 'hoy') return;
         sec.classList.toggle('hidden', !(activeTab === 'all' || sec.dataset.section === activeTab));
       });
     }
@@ -2186,6 +2952,7 @@
                   <div class="item-info">
                     <div class="item-title">
                       <span>${highlightText(item.name, parsed)}</span>
+                      ${renderCatHoldPin(anyInCart)}
                       ${renderMatchBadge(parsed, false)}
                       ${item.star ? '<span class="pill pill-fucsia">Estrella 2027</span>' : ''}
                     </div>
@@ -2243,6 +3010,7 @@
                   <div class="item-info">
                     <div class="item-title" style="color:var(--azul-dark);">
                       <span>${highlightText(item.name, parsed)}</span>
+                      ${renderCatHoldPin(inCart)}
                       ${renderMatchBadge(parsed, true)}
                     </div>
                     <p class="item-desc">${highlightText(item.desc, parsed)}</p>
@@ -2282,6 +3050,7 @@
               <div>
                 <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:6px;">
                   <span class="pill ${p.badgeClass}">${p.badge}</span>
+                  ${renderCatHoldPin(inCart)}
                   ${renderMatchBadge(parsed, false)}
                 </div>
                 <h3 class="serif" style="font-size:18px; color:var(--ciruela-dark);">${highlightText(p.title, parsed)}</h3>
@@ -2307,7 +3076,7 @@
           <img src="${p.img}" alt="${p.title} — Dulcería Caroliz" />
           <figcaption>
             <div>
-              ${parsed.active ? `<div style="margin-bottom:5px;">${renderMatchBadge(parsed, false)}</div>` : ''}
+              ${(parsed.active || inCart) ? `<div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:5px;">${renderCatHoldPin(inCart)}${renderMatchBadge(parsed, false)}</div>` : ''}
               <div style="display:flex; justify-content:space-between; align-items:baseline; gap:6px;">
                 <h3 class="serif" style="font-size:15.5px; color:var(--ciruela-dark);">${highlightText(p.title, parsed)}</h3>
                 <span class="serif" style="font-weight:700; color:var(--ciruela-dark);">${formatCLP(p.price)}</span>
@@ -2354,6 +3123,7 @@
                 <div class="item-info">
                   <div class="item-title" style="color:var(--menta-dark);">
                     <span>${highlightText(h.name, parsed)}</span>
+                    ${renderCatHoldPin(inCart)}
                     ${renderMatchBadge(parsed, false)}
                   </div>
                   <p class="item-desc">${highlightText(h.desc, parsed)}</p>
@@ -2398,6 +3168,7 @@
                     <div class="item-title" style="color:var(--miel-dark);">
                       <span>${highlightText(item.name, parsed)}</span>
                       <span class="muted" style="font-weight:400;">(${item.qty})</span>
+                      ${renderCatHoldPin(inCart)}
                       ${renderMatchBadge(parsed, false)}
                     </div>
                     <p class="item-desc">${highlightText(item.desc, parsed)}</p>
@@ -2426,6 +3197,12 @@
         }
         document.querySelectorAll('.tab-btn').forEach(b => b.dataset.active = String(b.dataset.tab === activeTab));
         renderAll();
+        if (activeTab !== 'all') {
+          const sec = document.querySelector(`section[data-section="${activeTab}"]`);
+          if (sec && sec.dataset.step) setSectionProgress(Number(sec.dataset.step), sec.dataset.label || 'Portada');
+        } else {
+          setSectionProgress(1, 'Portada');
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
@@ -2464,13 +3241,21 @@
       renderAll();
     }
 
-    // ==================== PEDIDO & MODAL ====================
-    function addItem(name, price) {
-      if (!cart[name]) cart[name] = { price, qty: 0 };
+    // ==================== PEDIDO & MODAL (DOBLE CARRIL: RETIRO HOY vs ENCARGO 2 DÍAS) ====================
+    function getCartLaneMode() {
+      const items = Object.values(cart);
+      if (items.length === 0) return 'empty';
+      const immCount = items.filter(i => i.immediate).length;
+      if (immCount === items.length) return 'immediate_only';
+      if (immCount > 0) return 'mixed';
+      return 'standard';
+    }
+    function addItem(name, price, isImmediate) {
+      if (!cart[name]) cart[name] = { price, qty: 0, immediate: Boolean(isImmediate) };
       cart[name].qty += 1;
       renderCart();
       renderAll();
-      showToast('✓ Agregado a tu pedido');
+      showToast(isImmediate ? '⚡ Agregado para retiro hoy' : '🐾 Agregado a tu pedido');
     }
     function removeItem(name) {
       if (!cart[name]) return;
@@ -2534,12 +3319,15 @@
       const slot = document.getElementById('pickup-slot').value;
       const customTime = document.getElementById('pickup-time-note').value.trim();
       const note = document.getElementById('order-note').value.trim();
+      const laneMode = getCartLaneMode();
 
       const lines = Object.entries(cart).map(([name, item]) => `- ${item.qty}x ${name} (${formatCLP(item.price * item.qty)})`);
       const total = Object.values(cart).reduce((acc, i) => acc + i.price * i.qty, 0);
 
-      let msg = `Hola Dulcería Caroliz! Soy *${fullName}*.\n`;
-      msg += `Quiero consultar cupo disponible para retiro en Sector Lomas de San Sebastián:\n`;
+      let msg = laneMode === 'immediate_only'
+        ? `⚡ *PEDIDO RETIRO INMEDIATO HOY*\nHola Dulcería Caroliz! Soy *${fullName}*.\n`
+        : `Hola Dulcería Caroliz! Soy *${fullName}*.\n`;
+      msg += `Quiero confirmar disponibilidad para retiro en Sector Lomas de San Sebastián:\n`;
       msg += `Fecha solicitada: ${formatSpanishDate(rawDate)}\n`;
       msg += `Bloque de retiro: ${slot}\n`;
       if (customTime) {
@@ -2558,6 +3346,8 @@
       const dateVal = document.getElementById('pickup-date').value;
       const slotVal = document.getElementById('pickup-slot').value;
       const customTimeVal = document.getElementById('pickup-time-note').value.trim();
+      const laneMode = getCartLaneMode();
+      const minDays = laneMode === 'immediate_only' ? 0 : 2;
 
       // Validación obligatoria: Nombre y Apellido (al menos 2 palabras)
       const nameParts = nameVal.split(/\s+/).filter(Boolean);
@@ -2565,13 +3355,17 @@
         showFormError('Por favor ingresa tu Nombre y Apellido (obligatorio) para poder enviar el pedido.', 'customer-name');
         return;
       }
-      // Validación obligatoria: Fecha de reserva en calendario (mínimo 2 días de anticipación)
+      // Validación obligatoria: Fecha de reserva en calendario (Hoy para Retiro Inmediato; +2 días para encargos)
       if (!dateVal) {
-        showFormError('Por favor selecciona la fecha de retiro en el calendario (mínimo 2 días de anticipación).', 'pickup-date');
+        showFormError(minDays === 0
+          ? 'Por favor selecciona la fecha de retiro (puedes elegir hoy mismo).'
+          : 'Por favor selecciona la fecha de retiro en el calendario (mínimo 2 días de anticipación).', 'pickup-date');
         return;
       }
-      if (dateVal < getOffsetISODate(2)) {
-        showFormError('Los pedidos requieren al menos 2 días de anticipación. Por favor elige una fecha posterior.', 'pickup-date');
+      if (dateVal < getOffsetISODate(minDays)) {
+        showFormError(minDays === 0
+          ? 'Por favor selecciona hoy o una fecha posterior.'
+          : 'Los pedidos por encargo requieren al menos 2 días de anticipación. Por favor elige una fecha posterior.', 'pickup-date');
         return;
       }
       if (slotVal.includes('específico') && !customTimeVal) {
@@ -2655,6 +3449,32 @@
       document.getElementById('float-count').textContent = count === 1 ? '1 producto' : `${count} productos`;
       document.getElementById('float-total').textContent = formatCLP(total);
       document.getElementById('floating-bar').classList.toggle('hidden', count === 0);
+      document.body.classList.toggle('has-cart', count > 0);
+
+      // Ajustar regla de fecha según doble carril (Retiro Hoy vs Encargo 2 días)
+      const laneMode = getCartLaneMode();
+      const dateInput = document.getElementById('pickup-date');
+      const noticeEl = document.getElementById('cart-lane-notice');
+      if (laneMode === 'immediate_only') {
+        const todayIso = getOffsetISODate(0);
+        dateInput.min = todayIso;
+        if (!dateInput.value || dateInput.value < todayIso) dateInput.value = todayIso;
+        noticeEl.style.cssText = 'margin-bottom:10px; padding:9px 12px; border-radius:12px; font-size:12.5px; font-weight:600; background:var(--menta-soft); border:1px solid var(--menta-border); color:var(--menta-dark);';
+        noticeEl.textContent = '⚡ ¡Retiro Inmediato Hoy habilitado! Todos tus productos son de stock listo hoy — puedes retirar hoy mismo (sin esperar 2 días).';
+        noticeEl.classList.remove('hidden');
+      } else if (laneMode === 'mixed') {
+        const min2 = getOffsetISODate(2);
+        dateInput.min = min2;
+        if (dateInput.value && dateInput.value < min2) dateInput.value = '';
+        noticeEl.style.cssText = 'margin-bottom:10px; padding:9px 12px; border-radius:12px; font-size:12.5px; font-weight:600; background:var(--miel-soft); border:1px solid var(--miel-border); color:var(--miel-dark);';
+        noticeEl.textContent = 'Tu pedido combina productos de Retiro Hoy y encargos a pedido (mínimo 2 días). Si quieres retirar lo de hoy antes, envíalo en un pedido aparte.';
+        noticeEl.classList.remove('hidden');
+      } else {
+        const min2 = getOffsetISODate(2);
+        dateInput.min = min2;
+        if (dateInput.value && dateInput.value < min2) dateInput.value = '';
+        noticeEl.classList.add('hidden');
+      }
 
       const emptyEl = document.getElementById('cart-empty');
       const filledEl = document.getElementById('cart-filled');
@@ -2679,7 +3499,7 @@
           <div style="display:flex; align-items:center; gap:8px;">
             <span style="font-weight:700;">${formatCLP(sub)}</span>
             <button type="button" onclick="removeItem('${safeName}')" style="padding:3px 9px;" aria-label="Quitar uno">−</button>
-            <button type="button" onclick="addItem('${safeName}', ${item.price})" style="padding:3px 9px;" aria-label="Agregar uno">+</button>
+            <button type="button" onclick="addItem('${safeName}', ${item.price}, ${item.immediate ? 'true' : 'false'})" style="padding:3px 9px;" aria-label="Agregar uno">+</button>
           </div>
         `;
         listEl.appendChild(li);
@@ -2689,6 +3509,7 @@
 
     renderCart();
     renderAll();
+    loadTodayStock();
   </script>
 </body>
 </html>
